@@ -1,0 +1,15 @@
+Package: porownywarka-cen-ai
+Version: 2.1.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.8), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0
+Recommends: gir1.2-secret-1
+Installed-Size: 0
+Maintainer: Local User <local@localhost>
+Description: Porównywarka cen modeli AI
+ Prosta aplikacja desktopowa do porównywania cen modeli AI
+ u providerów Venice.ai, OpenRouter, Unlid, DeepInfra i nanoGPT.
+ .
+ Interfejs jest oparty na HTML i działa offline. Aplikacja pobiera
+ aktualne ceny bezpośrednio z publicznych API providerów.

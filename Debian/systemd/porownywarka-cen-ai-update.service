@@ -1,0 +1,7 @@
+[Unit]
+Description=Porównywarka cen AI — cotygodniowa aktualizacja cennika
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/share/porownywarka-cen-ai/weekly_update.py

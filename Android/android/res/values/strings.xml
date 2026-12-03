@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Price Comparison</string>
+    <string name="crash_title">Previous launch ended with an error</string>
+    <string name="ok">OK</string>
+    <string name="alert_save_failed">Could not save the alert.</string>
+    <string name="unlid_title">Unlid key (optional)</string>
+    <string name="unlid_hint_replace">Enter a new key to replace</string>
+    <string name="unlid_hint_new">ul-...</string>
+    <string name="unlid_message_has_key">The key is saved and not displayed. Enter a new one to replace it, or delete it. The key is only used for GET /v1/models.</string>
+    <string name="unlid_message_no_key">The key is only used for GET /v1/models. Without a key the app scrapes the public Unlid page. The key is encrypted with the Android Keystore.</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="key_unchanged">Key unchanged.</string>
+    <string name="key_empty">No key entered.</string>
+</resources>

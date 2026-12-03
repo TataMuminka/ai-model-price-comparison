@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6fa">
+<title>Porównywarka cen modeli AI</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #1b1f24;
+    --muted: #667085;
+    --line: #e4e7ec;
+    --accent: #0b6bcb;
+    --accent-2: #7c3aed;
+    --accent-soft: #e8f1fc;
+    --accent-text: #084a8f;
+    --green: #067647;
+    --green-soft: #ecfdf3;
+    --amber: #b54708;
+    --amber-soft: #fffaeb;
+    --input-bg: #ffffff;
+    --input-border: #cfd6e0;
+    --hover-border: #98a2b3;
+    --table-head: #f9fafb;
+    --row-hover: #f8fbff;
+    --row-line: #f1f3f6;
+    --chip-bg: #ffffff;
+    --chip-border: #cfd6e0;
+    --chip-on-bg: #e8f1fc;
+    --chip-on-border: #9cc3ef;
+    --chip-on-text: #084a8f;
+    --tag-bg: #f2f4f7;
+    --tag-text: #475467;
+    --kbd-bg: #ffffff;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05);
+    --glow-1: rgba(11, 107, 203, .10);
+    --glow-2: rgba(124, 58, 237, .09);
+    --venice: #7c3aed;
+    --openrouter: #0b6bcb;
+    --unlid: #067647;
+    --deepinfra: #ea580c;
+    --nanogpt: #db2777;
+  }
+  html[data-theme="dark"] {
+    --bg: #0d1117;
+    --card: #161b22;
+    --text: #e6edf3;
+    --muted: #9aa7b5;
+    --line: #2a313c;
+    --accent: #58a6ff;
+    --accent-2: #a78bfa;
+    --accent-soft: #13263d;
+    --accent-text: #b9d7ff;
+    --green: #3fb950;
+    --green-soft: #0f2a1a;
+    --amber: #e3b341;
+    --amber-soft: #2a210d;
+    --input-bg: #0f141b;
+    --input-border: #303846;
+    --hover-border: #4b5565;
+    --table-head: #1a2029;
+    --row-hover: #1b222c;
+    --row-line: #242b35;
+    --chip-bg: #0f141b;
+    --chip-border: #303846;
+    --chip-on-bg: #13263d;
+    --chip-on-border: #2f5f92;
+    --chip-on-text: #b9d7ff;
+    --tag-bg: #222a35;
+    --tag-text: #c9d1d9;
+    --kbd-bg: #0f141b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    --glow-1: rgba(88, 166, 255, .14);
+    --glow-2: rgba(167, 139, 250, .12);
+    --venice: #a78bfa;
+    --openrouter: #58a6ff;
+    --unlid: #3fb950;
+    --deepinfra: #fb923c;
+    --nanogpt: #f472b6;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+      --bg: #0d1117;
+      --card: #161b22;
+      --text: #e6edf3;
+      --muted: #9aa7b5;
+      --line: #2a313c;
+      --accent: #58a6ff;
+      --accent-2: #a78bfa;
+      --accent-soft: #13263d;
+      --accent-text: #b9d7ff;
+      --green: #3fb950;
+      --green-soft: #0f2a1a;
+      --amber: #e3b341;
+      --amber-soft: #2a210d;
+      --input-bg: #0f141b;
+      --input-border: #303846;
+      --hover-border: #4b5565;
+      --table-head: #1a2029;
+      --row-hover: #1b222c;
+      --row-line: #242b35;
+      --chip-bg: #0f141b;
+      --chip-border: #303846;
+      --chip-on-bg: #13263d;
+      --chip-on-border: #2f5f92;
+      --chip-on-text: #b9d7ff;
+      --tag-bg: #222a35;
+      --tag-text: #c9d1d9;
+      --kbd-bg: #0f141b;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+      --glow-1: rgba(88, 166, 255, .14);
+      --glow-2: rgba(167, 139, 250, .12);
+      --venice: #a78bfa;
+      --openrouter: #58a6ff;
+      --unlid: #3fb950;
+      --deepinfra: #fb923c;
+      --nanogpt: #f472b6;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 8% -8%, var(--glow-1), transparent 62%),
+      radial-gradient(760px 360px at 100% 0%, var(--glow-2), transparent 58%),
+      var(--bg);
+    color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em;
+  }
+  h1::before {
+    content: ""; width: 6px; height: 26px; border-radius: 3px; flex: 0 0 auto;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .sub { margin: 0 0 22px; color: var(--muted); }
+  .panel {
+    position: relative; overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .panel::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--green));
+  }
+  .searchrow { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="search"] {
+    flex: 1 1 360px;
+    min-width: 220px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 16px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text);
+  }
+  input[type="password"], input[type="number"], input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 15px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text);
+  }
+  input::placeholder { color: var(--muted); }
+  input[type="search"]:focus,
+  input[type="password"]:focus,
+  input[type="number"]:focus,
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  select, button {
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--hover-border); }
+  #refresh {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent;
+    color: #fff;
+    font-weight: 600;
+  }
+  #refresh:hover { filter: brightness(1.08); border-color: transparent; }
+  .filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .filters .label { color: var(--muted); font-size: 13px; margin-right: 2px; }
+  .chip {
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip.on {
+    background: var(--chip-on-bg);
+    border-color: var(--chip-on-border);
+    color: var(--chip-on-text);
+  }
+  .chip .n { color: var(--muted); margin-left: 4px; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 18px 2px 8px; color: var(--muted); font-size: 13px; }
+  .status { margin: 0 2px 10px; padding: 9px 11px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; }
+  .status.error { background: var(--amber-soft); color: var(--amber); }
+  .tablewrap { overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; min-width: 860px; }
+  thead th {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--table-head);
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--row-line); vertical-align: top; }
+  tbody td:first-child { box-shadow: inset 3px 0 0 var(--provider, transparent); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--row-hover); }
+  tbody tr[data-provider="Venice"] { --provider: var(--venice); }
+  tbody tr[data-provider="OpenRouter"] { --provider: var(--openrouter); }
+  tbody tr[data-provider="Unlid"] { --provider: var(--unlid); }
+  tbody tr[data-provider="DeepInfra"] { --provider: var(--deepinfra); }
+  tbody tr[data-provider="nanoGPT"] { --provider: var(--nanogpt); }
+  .model { font-weight: 600; }
+  .model a { color: var(--text); text-decoration: none; }
+  .model a:hover { color: var(--accent); text-decoration: underline; }
+  .id { color: var(--muted); font-size: 12px; margin-top: 2px; word-break: break-all; }
+  .prov { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.Venice { background: var(--venice); }
+  .dot.OpenRouter { background: var(--openrouter); }
+  .dot.Unlid { background: var(--unlid); }
+  .dot.DeepInfra { background: var(--deepinfra); }
+  .dot.nanoGPT { background: var(--nanogpt); }
+  .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .price.best { color: var(--green); font-weight: 700; }
+  .price.best::after { content: " najtaniej"; font-size: 10px; font-weight: 700; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 1px 5px; margin-left: 5px; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
+  .tag.paused { background: var(--amber-soft); color: var(--amber); }
+  .tag.offline { background: var(--tag-bg); color: var(--tag-text); }
+  .empty { padding: 42px 20px; text-align: center; color: var(--muted); }
+  .empty strong { color: var(--text); }
+  footer { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+  kbd { background: var(--kbd-bg); border: 1px solid var(--input-border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; font-size: 12px; }
+  .alert-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 0 2px 12px; padding: 10px 12px; border-radius: 10px;
+    background: var(--amber-soft); color: var(--amber); font-size: 13px;
+  }
+  .alert-banner[hidden] { display: none; }
+  .alert-banner button {
+    flex: 0 0 auto; padding: 6px 10px; font-size: 12px;
+  }
+  .row-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .row-actions button {
+    padding: 4px 8px; font-size: 12px; border-radius: 7px;
+  }
+  .modal {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(0, 0, 0, .45);
+  }
+  .modal[hidden] { display: none; }
+  .modal-card {
+    width: 100%; max-width: 760px; max-height: 90vh; overflow: auto;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .modal-head h2 { margin: 0; font-size: 19px; }
+  .icon-button {
+    width: 34px; height: 34px; padding: 0; border-radius: 9px;
+    font-size: 22px; line-height: 1;
+  }
+  .chart { margin-top: 10px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart-empty { padding: 24px 8px; color: var(--muted); text-align: center; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .legend .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  .field { display: grid; gap: 6px; margin: 12px 0; font-size: 13px; color: var(--muted); }
+  .field input, .field select { width: 100%; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  #alertSave {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent; color: #fff; font-weight: 600;
+  }
+  .topbar {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; margin-bottom: 22px;
+  }
+  .topbar .sub { margin: 0; }
+  .top-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+  .icon-button {
+    width: 42px; height: 42px; padding: 0; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 20px; line-height: 1;
+  }
+  .top-actions #refresh {
+    background: var(--accent-soft);
+    border-color: var(--chip-on-border);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+  .settings-card { max-width: 560px; }
+  .settings-section {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+  .settings-section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .settings-section h3 { margin: 0 0 6px; font-size: 15px; }
+  .settings-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .key-feedback { margin: 10px 0 0; font-size: 13px; color: var(--green); }
+  .key-feedback.error { color: var(--amber); }
+  .version-line { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .segmented { display: flex; gap: 6px; flex-wrap: wrap; }
+  .segmented button { flex: 1 1 90px; }
+  .segmented button.active {
+    background: var(--accent-soft);
+    border-color: var(--chip-on-border);
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent; color: #fff; font-weight: 600;
+  }
+  .primary:hover { filter: brightness(1.08); border-color: transparent; }
+  @media (max-width: 700px) {
+    .topbar { gap: 10px; margin-bottom: 18px; }
+    .top-actions { gap: 6px; }
+    .icon-button { width: 38px; height: 38px; }
+
+    .wrap { padding: 18px 10px 40px; }
+    h1 { font-size: 21px; }
+    h1::before { height: 21px; }
+    .sub { font-size: 14px; }
+    .panel { padding: 12px; }
+    .searchrow { gap: 8px; }
+    input[type="search"] { flex: 1 1 100%; }
+    select, #clear { flex: 1 1 auto; }
+    .tablewrap { border: none; background: transparent; overflow: visible; }
+    table { min-width: 0; display: block; }
+    thead { display: none; }
+    tbody { display: grid; gap: 10px; }
+    tbody tr {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--provider, var(--line));
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    tbody td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      border: none;
+      text-align: right;
+    }
+    tbody td:first-child { box-shadow: none; }
+    tbody td::before {
+      content: attr(data-label);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      flex: 0 0 auto;
+    }
+    tbody td.model {
+      display: block;
+      text-align: left;
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--row-line);
+    }
+    tbody td.model::before { display: none; }
+    .id { font-size: 11px; }
+    .price.best::after { content: " najtaniej"; }
+    footer { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <h1 data-i18n="appTitle">Porównywarka cen AI</h1>
+      <p class="sub" data-i18n="subtitle">Venice.ai · OpenRouter · Unlid · DeepInfra · nanoGPT — wpisz nazwę modelu.</p>
+    </div>
+    <div class="top-actions">
+      <button id="refresh" class="icon-button" type="button" data-i18n-title="checkUpdates" data-i18n-aria-label="checkUpdates" title="Sprawdź aktualizacje" aria-label="Sprawdź aktualizacje">↻</button>
+      <button id="settings" class="icon-button" type="button" data-i18n-title="settingsTitle" data-i18n-aria-label="settingsTitle" title="Ustawienia" aria-label="Ustawienia">⚙</button>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div class="searchrow">
+      <input id="q" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Szukaj modelu… (np. deepseek v4.1 flash, qwen 3.8, glm 5.3)" autofocus autocomplete="off">
+      <select id="sort" data-i18n-title="sorting" title="Sortowanie">
+        <option value="relevance" data-i18n="sortRelevance">Sortuj: trafność</option>
+        <option value="input" data-i18n="sortInput">Sortuj: cena input ↑</option>
+        <option value="output" data-i18n="sortOutput">Sortuj: cena output ↑</option>
+        <option value="name" data-i18n="sortName">Sortuj: nazwa</option>
+      </select>
+      <button id="clear" type="button" data-i18n="clear">Wyczyść</button>
+    </div>
+    <div class="filters" id="filters">
+      <span class="label" data-i18n="providers">Dostawcy:</span>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div id="stats" data-i18n="loading">Ładowanie…</div>
+    <div id="generated"></div>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <div id="alertBanner" class="alert-banner" hidden>
+    <span id="alertBannerText"></span>
+    <button id="alertBannerOk" type="button">OK</button>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="colModel">Model</th>
+          <th data-i18n="colProvider">Dostawca</th>
+          <th data-i18n="colInput">Input / 1M</th>
+          <th data-i18n="colOutput">Output / 1M</th>
+          <th data-i18n="colCache">Cache / 1M</th>
+          <th data-i18n="colContext">Kontekst</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden>
+      <strong data-i18n="emptyTitle">Brak wyników.</strong><br>
+      <span data-i18n-html="emptyHint">Spróbuj krótszej nazwy, np. <em>deepseek</em> albo <em>qwen</em>.</span>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal" hidden>
+    <div class="modal-card settings-card">
+      <div class="modal-head">
+        <h2 data-i18n="settingsTitle">Ustawienia</h2>
+        <button id="settingsClose" class="icon-button" type="button" data-i18n-aria-label="close" aria-label="Zamknij">×</button>
+      </div>
+
+      <section class="settings-section">
+        <h3 data-i18n="languageSection">Język</h3>
+        <div class="segmented">
+          <button type="button" data-lang-choice="auto" data-i18n="langAuto">Auto</button>
+          <button type="button" data-lang-choice="pl">Polski</button>
+          <button type="button" data-lang-choice="en">English</button>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3 data-i18n="unlidSection">Klucz Unlid</h3>
+        <p id="keyStatus" class="muted"></p>
+        <label class="field"><span data-i18n="unlidLabel">Nowy klucz (opcjonalny)</span>
+          <input id="unlidKeyInput" type="password" placeholder="ul-..." autocomplete="off">
+        </label>
+        <div class="settings-actions">
+          <button id="keyDelete" type="button" data-i18n="keyDelete">Usuń klucz</button>
+          <button id="keySave" class="primary" type="button" data-i18n="keySave">Zapisz klucz</button>
+        </div>
+        <p id="keyFeedback" class="key-feedback" hidden></p>
+      </section>
+
+      <section class="settings-section">
+        <h3 data-i18n="themeSection">Motyw</h3>
+        <div class="segmented">
+          <button type="button" data-theme-choice="auto" data-i18n="themeAuto">Auto</button>
+          <button type="button" data-theme-choice="light" data-i18n="themeLight">Jasny</button>
+          <button type="button" data-theme-choice="dark" data-i18n="themeDark">Ciemny</button>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h3 data-i18n="updatesSection">Aktualizacje</h3>
+        <p class="muted" data-i18n="updatesHint">Ceny są sprawdzane przy starcie i co tydzień w tle. Możesz wymusić sprawdzenie teraz.</p>
+        <button id="settingsRefresh" class="primary" type="button" data-i18n="checkNow">Sprawdź teraz</button>
+      </section>
+
+      <section class="settings-section">
+        <h3 data-i18n="aboutSection">O aplikacji</h3>
+        <p id="appVersion" class="version-line">Wersja: —</p>
+        <p class="muted">Venice.ai · OpenRouter · Unlid · DeepInfra · nanoGPT</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="historyModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="historyTitle" data-i18n="historyTitle">Historia cen</h2>
+        <button id="historyClose" class="icon-button" type="button" data-i18n-aria-label="close" aria-label="Zamknij">×</button>
+      </div>
+      <div id="historyMeta" class="muted"></div>
+      <div id="historyChart" class="chart"></div>
+    </div>
+  </div>
+
+  <div id="alertModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="alertTitle" data-i18n="alertModalTitle">Alert cenowy</h2>
+        <button id="alertClose" class="icon-button" type="button" data-i18n-aria-label="close" aria-label="Zamknij">×</button>
+      </div>
+      <p id="alertCurrent" class="muted"></p>
+      <label class="field"><span data-i18n="alertMetricLabel">Monitoruj</span>
+        <select id="alertMetric">
+          <option value="input">input / 1M</option>
+          <option value="output">output / 1M</option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="alertThresholdLabel">Powiadom, gdy cena spadnie poniżej (USD / 1M)</span>
+        <input id="alertThreshold" type="number" min="0" step="0.001" inputmode="decimal" data-i18n-placeholder="alertThresholdPlaceholder" placeholder="np. 0.25">
+      </label>
+      <div class="modal-actions">
+        <button id="alertDelete" type="button" data-i18n="alertDelete">Usuń alert</button>
+        <button id="alertCancel" type="button" data-i18n="cancel">Anuluj</button>
+        <button id="alertSave" type="button" data-i18n="save">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span data-i18n="footerPrices">Ceny podane w USD za 1 mln tokenów. Dane pobierane z Venice API, OpenRouter API, publicznej strony Unlid i DeepInfra API.</span>
+    <span data-i18n="footerUpdates">Aplikacja sprawdza aktualizacje przy starcie, jeśli dane są starsze niż 7 dni. Przycisk „Sprawdź aktualizacje” pobiera ceny na żądanie.</span><br>
+    <span data-i18n="footerCheapest">„Najtaniej” oznacza najniższą cenę wśród aktualnie wyświetlonych wyników — nie jest to porównanie tego samego modelu między dostawcami.</span>
+  </footer>
+</div>
+
+<script>/*__PRICE_DATA__*/</script>
+<script>
+(function () {
+  const qEl = document.getElementById('q');
+  const sortEl = document.getElementById('sort');
+  const rowsEl = document.getElementById('rows');
+  const emptyEl = document.getElementById('empty');
+  const statsEl = document.getElementById('stats');
+  const generatedEl = document.getElementById('generated');
+  const filtersEl = document.getElementById('filters');
+  const statusEl = document.getElementById('status');
+  const refreshEl = document.getElementById('refresh');
+  const settingsEl = document.getElementById('settings');
+  const settingsModal = document.getElementById('settingsModal');
+  const settingsClose = document.getElementById('settingsClose');
+  const settingsRefresh = document.getElementById('settingsRefresh');
+  const keyStatus = document.getElementById('keyStatus');
+  const unlidKeyInput = document.getElementById('unlidKeyInput');
+  const keySave = document.getElementById('keySave');
+  const keyDelete = document.getElementById('keyDelete');
+  const keyFeedback = document.getElementById('keyFeedback');
+  const appVersionEl = document.getElementById('appVersion');
+  const themeChoices = [...document.querySelectorAll('[data-theme-choice]')];
+  const alertBannerEl = document.getElementById('alertBanner');
+  const alertBannerText = document.getElementById('alertBannerText');
+  const alertBannerOk = document.getElementById('alertBannerOk');
+  const historyModal = document.getElementById('historyModal');
+  const historyTitle = document.getElementById('historyTitle');
+  const historyMeta = document.getElementById('historyMeta');
+  const historyChart = document.getElementById('historyChart');
+  const alertModal = document.getElementById('alertModal');
+  const alertTitle = document.getElementById('alertTitle');
+  const alertCurrent = document.getElementById('alertCurrent');
+  const alertMetric = document.getElementById('alertMetric');
+  const alertThreshold = document.getElementById('alertThreshold');
+  const alertSave = document.getElementById('alertSave');
+  const alertDelete = document.getElementById('alertDelete');
+
+  let rows = [];
+  let providers = [];
+  let active = new Set();
+  let generated = null;
+  let appState = { history: {}, alerts: [], triggered: [] };
+  let alertRow = null;
+  let alertEditing = null;
+  let settingsHasKey = false;
+  let historyRow = null;
+  let lang = 'en';
+  let statusState = { payload: '', isError: false };
+
+  const LANG_KEY = 'app-lang';
+  const I18N = {
+    pl: {
+      appTitle: 'Porównywarka cen AI',
+      subtitle: 'Venice.ai · OpenRouter · Unlid · DeepInfra · nanoGPT — wpisz nazwę modelu.',
+      checkUpdates: 'Sprawdź aktualizacje',
+      settingsTitle: 'Ustawienia',
+      searchPlaceholder: 'Szukaj modelu… (np. deepseek v4.1 flash, qwen 3.8, glm 5.3)',
+      sorting: 'Sortowanie',
+      sortRelevance: 'Sortuj: trafność',
+      sortInput: 'Sortuj: cena input ↑',
+      sortOutput: 'Sortuj: cena output ↑',
+      sortName: 'Sortuj: nazwa',
+      clear: 'Wyczyść',
+      providers: 'Dostawcy:',
+      loading: 'Ładowanie…',
+      colModel: 'Model',
+      colProvider: 'Dostawca',
+      colInput: 'Input / 1M',
+      colOutput: 'Output / 1M',
+      colCache: 'Cache / 1M',
+      colContext: 'Kontekst',
+      emptyTitle: 'Brak wyników.',
+      emptyHint: 'Spróbuj krótszej nazwy, np. <em>deepseek</em> albo <em>qwen</em>.',
+      statsCount: '{shown} z {total} modeli',
+      noProviders: 'brak dostawców',
+      dataFrom: 'Dane z: {date}',
+      history: 'Historia',
+      alert: 'Alert',
+      tagPaused: 'wstrzymany',
+      tagOffline: 'offline',
+      alertBanner: 'Alert: {name} — {metric} {price} poniżej {below}',
+      historyTitle: 'Historia cen',
+      historyFor: 'Historia: {name}',
+      historyEmpty: 'Brak zapisanych punktów. Historia pojawi się po kolejnych aktualizacjach.',
+      chartEmpty: 'Za mało danych do wykresu.',
+      chartNoData: 'Brak danych liczbowych.',
+      chartAria: 'Wykres historii cen',
+      pointOne: 'punkt',
+      pointFew: 'punkty',
+      pointMany: 'punktów',
+      alertModalTitle: 'Alert cenowy',
+      alertFor: 'Alert: {name}',
+      alertCurrent: 'Aktualnie: input {input} · output {output}',
+      alertMetricLabel: 'Monitoruj',
+      alertThresholdLabel: 'Powiadom, gdy cena spadnie poniżej (USD / 1M)',
+      alertThresholdPlaceholder: 'np. 0.25',
+      alertDelete: 'Usuń alert',
+      cancel: 'Anuluj',
+      save: 'Zapisz',
+      close: 'Zamknij',
+      unlidSection: 'Klucz Unlid',
+      unlidStored: 'Klucz jest zapisany i nie jest wyświetlany. Wpisz nowy, aby go zastąpić.',
+      unlidMissing: 'Brak klucza — używany jest scraping publicznej strony Unlid.',
+      unlidLabel: 'Nowy klucz (opcjonalny)',
+      keyDelete: 'Usuń klucz',
+      keySave: 'Zapisz klucz',
+      themeSection: 'Motyw',
+      themeAuto: 'Auto',
+      themeLight: 'Jasny',
+      themeDark: 'Ciemny',
+      languageSection: 'Język',
+      langAuto: 'Auto',
+      updatesSection: 'Aktualizacje',
+      updatesHint: 'Ceny są sprawdzane przy starcie i co tydzień w tle. Możesz wymusić sprawdzenie teraz.',
+      checkNow: 'Sprawdź teraz',
+      aboutSection: 'O aplikacji',
+      versionLine: 'Wersja: {version}',
+      keyFeedbackEmpty: 'Wpisz klucz Unlid albo użyj „Usuń klucz”.',
+      keyFeedbackSaveUnavailable: 'Zapis klucza jest dostępny tylko w aplikacji Android/Debian.',
+      keyFeedbackDeleteUnavailable: 'Usuwanie klucza jest dostępne tylko w aplikacji Android/Debian.',
+      keyFeedbackSaved: 'Zapisano klucz.',
+      keyFeedbackDeleted: 'Usunięto klucz.',
+      statusKeySaved: 'Zapisano klucz Unlid.',
+      statusKeyDeleted: 'Usunięto klucz Unlid.',
+      statusChecking: 'Sprawdzam aktualizacje…',
+      statusBrowserOnly: 'Aktualizacja online działa tylko w aplikacji Android/Debian. W przeglądarce odśwież plik ręcznie.',
+      statusInvalidThreshold: 'Podaj poprawny próg większy od zera.',
+      statusAlertsUnavailable: 'Alerty są dostępne tylko w aplikacji Android/Debian.',
+      statusAlertSaved: 'Zapisano alert cenowy.',
+      statusAlertDeleted: 'Usunięto alert cenowy.',
+      status_fetching: 'Pobieram ceny…',
+      status_updated: 'Zaktualizowano dane ({total} modeli).',
+      status_partial: 'Zaktualizowano częściowo ({total} modeli). Brak: {list} — użyto ostatnich danych.',
+      status_failed: 'Nie udało się zaktualizować: {list}. Używam ostatnich danych.',
+      status_error: 'Nie udało się pobrać danych ({message}). Używam ostatnich zapisanych.',
+      status_error_generic: 'Nie udało się pobrać danych. Używam ostatnich zapisanych.',
+      status_cache_error: 'Nie można zapisać cache: {message}',
+      footerPrices: 'Ceny podane w USD za 1 mln tokenów. Dane pobierane z Venice API, OpenRouter API, publicznej strony Unlid i DeepInfra API.',
+      footerUpdates: 'Aplikacja sprawdza aktualizacje przy starcie, jeśli dane są starsze niż 7 dni. Przycisk „Sprawdź aktualizacje” pobiera ceny na żądanie.',
+      footerCheapest: '„Najtaniej” oznacza najniższą cenę wśród aktualnie wyświetlonych wyników — nie jest to porównanie tego samego modelu między dostawcami.'
+    },
+    en: {
+      appTitle: 'AI Price Comparison',
+      subtitle: 'Venice.ai · OpenRouter · Unlid · DeepInfra · nanoGPT — type a model name.',
+      checkUpdates: 'Check for updates',
+      settingsTitle: 'Settings',
+      searchPlaceholder: 'Search for a model… (e.g. deepseek v4.1 flash, qwen 3.8, glm 5.3)',
+      sorting: 'Sorting',
+      sortRelevance: 'Sort: relevance',
+      sortInput: 'Sort: input price ↑',
+      sortOutput: 'Sort: output price ↑',
+      sortName: 'Sort: name',
+      clear: 'Clear',
+      providers: 'Providers:',
+      loading: 'Loading…',
+      colModel: 'Model',
+      colProvider: 'Provider',
+      colInput: 'Input / 1M',
+      colOutput: 'Output / 1M',
+      colCache: 'Cache / 1M',
+      colContext: 'Context',
+      emptyTitle: 'No results.',
+      emptyHint: 'Try a shorter name, e.g. <em>deepseek</em> or <em>qwen</em>.',
+      statsCount: '{shown} of {total} models',
+      noProviders: 'no providers',
+      dataFrom: 'Data from: {date}',
+      history: 'History',
+      alert: 'Alert',
+      tagPaused: 'paused',
+      tagOffline: 'offline',
+      alertBanner: 'Alert: {name} — {metric} {price} below {below}',
+      historyTitle: 'Price history',
+      historyFor: 'History: {name}',
+      historyEmpty: 'No saved points yet. History appears after subsequent updates.',
+      chartEmpty: 'Not enough data for a chart.',
+      chartNoData: 'No numeric data.',
+      chartAria: 'Price history chart',
+      pointOne: 'point',
+      pointFew: 'points',
+      pointMany: 'points',
+      alertModalTitle: 'Price alert',
+      alertFor: 'Alert: {name}',
+      alertCurrent: 'Current: input {input} · output {output}',
+      alertMetricLabel: 'Monitor',
+      alertThresholdLabel: 'Notify when the price drops below (USD / 1M)',
+      alertThresholdPlaceholder: 'e.g. 0.25',
+      alertDelete: 'Delete alert',
+      cancel: 'Cancel',
+      save: 'Save',
+      close: 'Close',
+      unlidSection: 'Unlid API key',
+      unlidStored: 'The key is saved and not displayed. Enter a new one to replace it.',
+      unlidMissing: 'No key — the public Unlid page is scraped instead.',
+      unlidLabel: 'New key (optional)',
+      keyDelete: 'Delete key',
+      keySave: 'Save key',
+      themeSection: 'Theme',
+      themeAuto: 'Auto',
+      themeLight: 'Light',
+      themeDark: 'Dark',
+      languageSection: 'Language',
+      langAuto: 'Auto',
+      updatesSection: 'Updates',
+      updatesHint: 'Prices are checked at startup and weekly in the background. You can force a check now.',
+      checkNow: 'Check now',
+      aboutSection: 'About',
+      versionLine: 'Version: {version}',
+      keyFeedbackEmpty: 'Enter the Unlid key or use “Delete key”.',
+      keyFeedbackSaveUnavailable: 'Saving the key is only available in the Android/Debian app.',
+      keyFeedbackDeleteUnavailable: 'Deleting the key is only available in the Android/Debian app.',
+      keyFeedbackSaved: 'Key saved.',
+      keyFeedbackDeleted: 'Key deleted.',
+      statusKeySaved: 'Unlid key saved.',
+      statusKeyDeleted: 'Unlid key deleted.',
+      statusChecking: 'Checking for updates…',
+      statusBrowserOnly: 'Online updates only work in the Android/Debian app. In a browser, refresh the file manually.',
+      statusInvalidThreshold: 'Enter a valid threshold greater than zero.',
+      statusAlertsUnavailable: 'Alerts are only available in the Android/Debian app.',
+      statusAlertSaved: 'Price alert saved.',
+      statusAlertDeleted: 'Price alert deleted.',
+      status_fetching: 'Fetching prices…',
+      status_updated: 'Data updated ({total} models).',
+      status_partial: 'Partially updated ({total} models). Missing: {list} — last data used.',
+      status_failed: 'Update failed: {list}. Using the last data.',
+      status_error: 'Could not fetch data ({message}). Using the last saved data.',
+      status_error_generic: 'Could not fetch data. Using the last saved data.',
+      status_cache_error: 'Cannot save cache: {message}',
+      footerPrices: 'Prices in USD per 1M tokens. Data from the Venice API, OpenRouter API, the public Unlid page and the DeepInfra API.',
+      footerUpdates: 'The app checks for updates at startup when data is older than 7 days. The “Check for updates” button fetches prices on demand.',
+      footerCheapest: '“Cheapest” means the lowest price among the currently displayed results — it is not a comparison of the same model across providers.'
+    }
+  };
+
+  function langChoice() {
+    let stored = 'auto';
+    try {
+      stored = localStorage.getItem(LANG_KEY) || 'auto';
+    } catch (error) {
+      stored = 'auto';
+    }
+    return stored === 'pl' || stored === 'en' ? stored : 'auto';
+  }
+
+  function detectLang() {
+    const stored = langChoice();
+    if (stored !== 'auto') return stored;
+    const nav = String(navigator.language || 'en').toLowerCase();
+    return nav.indexOf('pl') === 0 ? 'pl' : 'en';
+  }
+
+  function t(key, vars) {
+    const dict = I18N[lang] || I18N.en;
+    let text = dict[key];
+    if (text === undefined) text = I18N.en[key];
+    if (text === undefined) text = key;
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.split('{' + name + '}').join(String(vars[name]));
+      });
+    }
+    return text;
+  }
+
+  function locale() {
+    return lang === 'pl' ? 'pl-PL' : 'en-US';
+  }
+
+  function pointLabel(count) {
+    if (lang === 'pl') {
+      if (count === 1) return t('pointOne');
+      if (count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14)) {
+        return t('pointFew');
+      }
+      return t('pointMany');
+    }
+    return count === 1 ? t('pointOne') : t('pointMany');
+  }
+
+  function applyTranslations() {
+    document.documentElement.lang = lang;
+    document.title = t('appTitle');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+      el.setAttribute('title', t(el.dataset.i18nTitle));
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder));
+    });
+    document.querySelectorAll('[data-lang-choice]').forEach(function (button) {
+      button.classList.toggle('active', button.dataset.langChoice === langChoice());
+    });
+  }
+
+  function applyLanguage() {
+    lang = detectLang();
+    applyTranslations();
+    renderFilters();
+    render();
+    if (!settingsModal.hidden) updateKeyStatus();
+    if (!historyModal.hidden && historyRow) openHistory(historyRow);
+    if (!alertModal.hidden && alertRow) openAlert(alertRow);
+    renderAlertBanner();
+    setStatus(statusState.payload, statusState.isError);
+  }
+
+  function setLangChoice(value) {
+    try {
+      localStorage.setItem(LANG_KEY, value);
+    } catch (error) {
+      // Brak localStorage: wybór języka zadziała do zamknięcia okna.
+    }
+    applyLanguage();
+  }
+
+  function normalize(value) {
+    return String(value || '')
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function money(value) {
+    if (value === null || value === undefined || Number.isNaN(Number(value))) return '—';
+    const v = Number(value);
+    if (v === 0) return '$0';
+    const digits = v < 0.1 ? 4 : v < 1 ? 3 : 2;
+    return '$' + v.toLocaleString(locale(), {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    });
+  }
+
+  function context(value) {
+    if (!value) return '—';
+    const v = Number(value);
+    if (v >= 1e6) {
+      const text = (v / 1e6).toFixed(v % 1e6 === 0 ? 0 : 1);
+      return (lang === 'pl' ? text.replace('.', ',') : text) + 'M';
+    }
+    if (v >= 1e3) return Math.round(v / 1e3) + 'K';
+    return String(v);
+  }
+
+  function setAppState(next) {
+    next = next && typeof next === 'object' ? next : {};
+    appState = {
+      history: next.history && typeof next.history === 'object' ? next.history : {},
+      alerts: Array.isArray(next.alerts) ? next.alerts : [],
+      triggered: Array.isArray(next.triggered) ? next.triggered : []
+    };
+    renderAlertBanner();
+  }
+
+  function renderAlertBanner() {
+    const items = appState.triggered;
+    if (!items.length) {
+      alertBannerEl.hidden = true;
+      alertBannerText.textContent = '';
+      return;
+    }
+    const first = items[0];
+    const more = items.length > 1 ? ' (+' + (items.length - 1) + ')' : '';
+    alertBannerText.textContent = t('alertBanner', {
+      name: first.name,
+      metric: first.metric,
+      price: money(first.price),
+      below: money(first.below)
+    }) + more;
+    alertBannerEl.hidden = false;
+  }
+
+  function findAlert(provider, id, metric) {
+    return appState.alerts.find((item) => item
+      && item.provider === provider
+      && item.id === id
+      && item.metric === metric);
+  }
+
+  function nativeSaveAlert(alert) {
+    const payload = JSON.stringify(alert);
+    if (window.AppBridge && typeof window.AppBridge.saveAlert === 'function') {
+      window.AppBridge.saveAlert(payload);
+      return true;
+    }
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.alert_save) {
+      window.webkit.messageHandlers.alert_save.postMessage(payload);
+      return true;
+    }
+    return false;
+  }
+
+  function nativeDeleteAlert(provider, id, metric) {
+    const payload = JSON.stringify({ provider, id, metric });
+    if (window.AppBridge && typeof window.AppBridge.deleteAlert === 'function') {
+      window.AppBridge.deleteAlert(provider, id, metric);
+      return true;
+    }
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.alert_delete) {
+      window.webkit.messageHandlers.alert_delete.postMessage(payload);
+      return true;
+    }
+    return false;
+  }
+
+  function nativeClearTriggered() {
+    if (window.AppBridge && typeof window.AppBridge.clearTriggered === 'function') {
+      window.AppBridge.clearTriggered();
+      return;
+    }
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.alert_clear) {
+      window.webkit.messageHandlers.alert_clear.postMessage('');
+    }
+  }
+
+  function buildChart(points) {
+    const isNum = (value) => value !== null && value !== undefined
+      && Number.isFinite(Number(value));
+    const usable = points.filter((point) => point && (isNum(point.input) || isNum(point.output)));
+    const values = [];
+    usable.forEach((point) => {
+      if (isNum(point.input)) values.push(Number(point.input));
+      if (isNum(point.output)) values.push(Number(point.output));
+    });
+    if (!values.length) {
+      return '<div class="chart-empty">' + t('chartNoData') + '</div>';
+    }
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const span = (max - min) || Math.max(Math.abs(max) * 0.1, 0.001);
+    const lo = min - span * 0.08;
+    const hi = max + span * 0.08;
+    const width = 640;
+    const height = 240;
+    const left = 48;
+    const right = 18;
+    const top = 18;
+    const bottom = 34;
+    const xAt = (index) => usable.length === 1
+      ? left + (width - left - right) / 2
+      : left + index * (width - left - right) / (usable.length - 1);
+    const yAt = (value) => top + (1 - (Number(value) - lo) / (hi - lo)) * (height - top - bottom);
+    const line = (key) => usable.map((point, index) => (
+      isNum(point[key])
+        ? xAt(index).toFixed(1) + ',' + yAt(point[key]).toFixed(1)
+        : null
+    )).filter(Boolean).join(' ');
+    const grid = [0, 1, 2, 3].map((index) => {
+      const y = top + index * (height - top - bottom) / 3;
+      return '<line x1="' + left + '" y1="' + y + '" x2="' + (width - right)
+        + '" y2="' + y + '" stroke="var(--line)" stroke-width="1"/>';
+    }).join('');
+    const labels = [0, 1, 2, 3].map((index) => {
+      const value = hi - index * (hi - lo) / 3;
+      const y = top + index * (height - top - bottom) / 3;
+      return '<text x="' + (left - 6) + '" y="' + (y + 4)
+        + '" text-anchor="end" font-size="11" fill="var(--muted)">' + money(value) + '</text>';
+    }).join('');
+    const inputLine = line('input');
+    const outputLine = line('output');
+    const dots = usable.map((point, index) => {
+      const parts = [];
+      if (isNum(point.input)) {
+        parts.push('<circle cx="' + xAt(index) + '" cy="' + yAt(point.input)
+          + '" r="3" fill="var(--accent)"/>');
+      }
+      if (isNum(point.output)) {
+        parts.push('<circle cx="' + xAt(index) + '" cy="' + yAt(point.output)
+          + '" r="3" fill="var(--green)"/>');
+      }
+      return parts.join('');
+    }).join('');
+    return '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + t('chartAria') + '">'
+      + grid + labels
+      + (inputLine ? '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + inputLine + '"/>' : '')
+      + (outputLine ? '<polyline fill="none" stroke="var(--green)" stroke-width="2.5" points="' + outputLine + '"/>' : '')
+      + dots + '</svg>'
+      + '<div class="legend">'
+      + '<span><span class="swatch" style="background:var(--accent)"></span>input</span>'
+      + '<span><span class="swatch" style="background:var(--green)"></span>output</span>'
+      + '</div>';
+  }
+
+  function openHistory(row) {
+    historyRow = row;
+    const key = row.provider + '|' + row.id;
+    const points = Array.isArray(appState.history[key]) ? appState.history[key] : [];
+    historyTitle.textContent = t('historyFor', { name: row.name });
+    if (!points.length) {
+      historyMeta.textContent = t('historyEmpty');
+      historyChart.innerHTML = '<div class="chart-empty">' + t('chartEmpty') + '</div>';
+    } else {
+      const first = points[0] && points[0].t
+        ? new Date(points[0].t).toLocaleDateString(locale()) : '';
+      const last = points[points.length - 1] && points[points.length - 1].t
+        ? new Date(points[points.length - 1].t).toLocaleDateString(locale()) : '';
+      historyMeta.textContent = points.length + ' ' + pointLabel(points.length)
+        + ' · ' + first + ' – ' + last;
+      historyChart.innerHTML = buildChart(points);
+    }
+    historyModal.hidden = false;
+  }
+
+  function updateAlertCurrent() {
+    if (!alertRow) return;
+    alertCurrent.textContent = t('alertCurrent', {
+      input: money(alertRow.input),
+      output: money(alertRow.output)
+    });
+    const existing = findAlert(alertRow.provider, alertRow.id, alertMetric.value);
+    alertThreshold.value = existing ? existing.below : '';
+    alertDelete.hidden = !existing;
+  }
+
+  function openAlert(row) {
+    alertRow = row;
+    const existing = findAlert(row.provider, row.id, 'input')
+      || findAlert(row.provider, row.id, 'output');
+    alertEditing = existing || null;
+    alertTitle.textContent = t('alertFor', { name: row.name });
+    alertMetric.value = existing ? existing.metric : 'input';
+    alertThreshold.value = existing ? existing.below : '';
+    updateAlertCurrent();
+    alertModal.hidden = false;
+    alertThreshold.focus();
+  }
+
+  function closeModals() {
+    historyModal.hidden = true;
+    alertModal.hidden = true;
+    settingsModal.hidden = true;
+    alertRow = null;
+    alertEditing = null;
+    historyRow = null;
+  }
+
+  function providerLabel(p) {
+    return p === 'Venice' ? 'Venice.ai' : p;
+  }
+
+  function setStatus(payload, isError) {
+    statusState = { payload: payload, isError: !!isError };
+    let text = '';
+    if (payload && typeof payload === 'object') {
+      text = t('status_' + payload.code, payload.params || {});
+    } else {
+      text = payload || '';
+    }
+    statusEl.textContent = text;
+    statusEl.classList.toggle('error', !!isError);
+    statusEl.hidden = !text;
+  }
+
+  function renderFilters() {
+    [...filtersEl.querySelectorAll('.chip')].forEach(el => el.remove());
+    providers.forEach(p => {
+      const count = rows.filter(r => r.provider === p).length;
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'chip on';
+      el.dataset.provider = p;
+      el.innerHTML = '<span class="dot ' + p + '"></span> ' + providerLabel(p) +
+        ' <span class="n">' + count + '</span>';
+      el.addEventListener('click', () => {
+        if (active.has(p)) active.delete(p); else active.add(p);
+        el.classList.toggle('on', active.has(p));
+        render();
+      });
+      filtersEl.appendChild(el);
+    });
+  }
+
+  function visibleRows() {
+    const tokens = normalize(qEl.value).split(/\s+/).filter(Boolean);
+    let out = rows.filter(r => active.has(r.provider));
+    if (tokens.length) {
+      out = out.filter(r => {
+        const hay = normalize(r.name + ' ' + r.id);
+        return tokens.every(t => hay.includes(t));
+      });
+    }
+
+    const q = normalize(qEl.value);
+    const mode = sortEl.value;
+    out.sort((a, b) => {
+      if (mode === 'input') {
+        return (a.input ?? Infinity) - (b.input ?? Infinity) ||
+          (a.output ?? Infinity) - (b.output ?? Infinity) ||
+          a.name.localeCompare(b.name, 'pl');
+      }
+      if (mode === 'output') {
+        return (a.output ?? Infinity) - (b.output ?? Infinity) ||
+          (a.input ?? Infinity) - (b.input ?? Infinity) ||
+          a.name.localeCompare(b.name, 'pl');
+      }
+      if (mode === 'name') {
+        return a.name.localeCompare(b.name, 'pl') || a.provider.localeCompare(b.provider);
+      }
+      const an = normalize(a.name);
+      const bn = normalize(b.name);
+      const aStarts = q && an.startsWith(q) ? 0 : 1;
+      const bStarts = q && bn.startsWith(q) ? 0 : 1;
+      return aStarts - bStarts || an.length - bn.length ||
+        a.name.localeCompare(b.name, 'pl') || a.provider.localeCompare(b.provider);
+    });
+    return out;
+  }
+
+  function render() {
+    const out = visibleRows();
+    rowsEl.innerHTML = '';
+
+    const minInput = out.reduce((m, r) => r.input != null && r.input > 0 ? Math.min(m, r.input) : m, Infinity);
+    const minOutput = out.reduce((m, r) => r.output != null && r.output > 0 ? Math.min(m, r.output) : m, Infinity);
+
+    const frag = document.createDocumentFragment();
+    out.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.dataset.provider = r.provider;
+
+      const tdModel = document.createElement('td');
+      tdModel.className = 'model';
+      tdModel.dataset.label = t('colModel');
+      const a = document.createElement('a');
+      a.href = r.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = r.name;
+      tdModel.appendChild(a);
+      if (r.status && r.status !== 'live') {
+        const tag = document.createElement('span');
+        tag.className = 'tag ' + r.status;
+        tag.textContent = r.status === 'paused' ? t('tagPaused') : t('tagOffline');
+        tdModel.appendChild(tag);
+      }
+      const id = document.createElement('div');
+      id.className = 'id';
+      id.textContent = r.id;
+      tdModel.appendChild(id);
+
+      const actions = document.createElement('div');
+      actions.className = 'row-actions';
+      const historyButton = document.createElement('button');
+      historyButton.type = 'button';
+      historyButton.textContent = t('history');
+      historyButton.addEventListener('click', () => openHistory(r));
+      const alertButton = document.createElement('button');
+      alertButton.type = 'button';
+      alertButton.textContent = t('alert');
+      alertButton.addEventListener('click', () => openAlert(r));
+      actions.appendChild(historyButton);
+      actions.appendChild(alertButton);
+      tdModel.appendChild(actions);
+      tr.appendChild(tdModel);
+
+      const tdProv = document.createElement('td');
+      tdProv.dataset.label = t('colProvider');
+      tdProv.innerHTML = '<span class="prov"><span class="dot ' + r.provider + '"></span>' +
+        providerLabel(r.provider) + '</span>';
+      tr.appendChild(tdProv);
+
+      const prices = [
+        ['input', r.input, minInput],
+        ['output', r.output, minOutput],
+        ['cached', r.cached, Infinity]
+      ];
+      prices.forEach(([key, value, best]) => {
+        const td = document.createElement('td');
+        td.dataset.label = key === 'input' ? t('colInput') : key === 'output' ? t('colOutput') : t('colCache');
+        td.className = 'price' + (key !== 'cached' && value != null && value === best && out.length > 1 ? ' best' : '');
+        td.textContent = money(value);
+        tr.appendChild(td);
+      });
+
+      const tdCtx = document.createElement('td');
+      tdCtx.dataset.label = t('colContext');
+      tdCtx.className = 'muted';
+      tdCtx.textContent = context(r.context);
+      tr.appendChild(tdCtx);
+
+      frag.appendChild(tr);
+    });
+    rowsEl.appendChild(frag);
+    emptyEl.hidden = out.length !== 0;
+    statsEl.textContent = t('statsCount', { shown: out.length, total: rows.length });
+
+    const activeNames = providers.filter(p => active.has(p)).map(providerLabel).join(', ');
+    statsEl.textContent += ' · ' + (activeNames || t('noProviders'));
+  }
+
+  function setData(data) {
+    data = data || {};
+    rows = Array.isArray(data.rows) ? data.rows : [];
+    providers = Array.isArray(data.providers) && data.providers.length
+      ? data.providers
+      : [...new Set(rows.map(r => r.provider))];
+    generated = data.generated || null;
+    active = new Set(providers);
+    generatedEl.textContent = generated
+      ? t('dataFrom', { date: new Date(generated).toLocaleString(locale()) })
+      : '';
+    renderFilters();
+    render();
+  }
+
+  function requestRefresh() {
+    setStatus(t('statusChecking'), false);
+    if (window.AppBridge && typeof window.AppBridge.refresh === 'function') {
+      window.AppBridge.refresh();
+      return;
+    }
+    if (window.webkit && window.webkit.messageHandlers) {
+      if (window.webkit.messageHandlers.refresh) {
+        window.webkit.messageHandlers.refresh.postMessage('');
+        return;
+      }
+      if (window.webkit.messageHandlers.app) {
+        window.webkit.messageHandlers.app.postMessage({ action: 'refresh' });
+        return;
+      }
+    }
+    setStatus(t('statusBrowserOnly'), true);
+  }
+
+  function applyTheme() {
+    let stored = 'auto';
+    try {
+      stored = localStorage.getItem('app-theme') || 'auto';
+    } catch (error) {
+      stored = 'auto';
+    }
+    if (stored === 'light' || stored === 'dark') {
+      document.documentElement.dataset.theme = stored;
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const dark = stored === 'dark' || (stored === 'auto'
+      && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', dark ? '#0d1117' : '#f4f6fa');
+    }
+    if (window.AppBridge && typeof window.AppBridge.setDarkMode === 'function') {
+      window.AppBridge.setDarkMode(dark);
+    }
+    if (window.webkit && window.webkit.messageHandlers) {
+      const handler = dark
+        ? window.webkit.messageHandlers['theme-dark']
+        : window.webkit.messageHandlers['theme-light'];
+      if (handler) {
+        handler.postMessage('');
+      }
+    }
+    themeChoices.forEach((button) => {
+      button.classList.toggle('active', button.dataset.themeChoice === stored);
+    });
+  }
+
+  function setThemeChoice(value) {
+    try {
+      localStorage.setItem('app-theme', value);
+    } catch (error) {
+      // Brak localStorage: motyw zadziała do zamknięcia okna.
+    }
+    applyTheme();
+  }
+
+  function updateKeyStatus() {
+    keyStatus.textContent = settingsHasKey ? t('unlidStored') : t('unlidMissing');
+    keyDelete.hidden = !settingsHasKey;
+  }
+
+  function setKeyFeedback(text, isError) {
+    keyFeedback.textContent = text || '';
+    keyFeedback.classList.toggle('error', !!isError);
+    keyFeedback.hidden = !text;
+  }
+
+  function setAppVersion(value) {
+    if (value) {
+      appVersionEl.textContent = t('versionLine', { version: value });
+    }
+  }
+
+  function setSettingsState(state) {
+    settingsHasKey = !!(state && state.hasKey);
+    if (state && state.version) {
+      setAppVersion(state.version);
+    }
+    if (!settingsModal.hidden) {
+      updateKeyStatus();
+    }
+  }
+
+  function nativeHasUnlidKey() {
+    if (window.AppBridge && typeof window.AppBridge.hasUnlidKey === 'function') {
+      try {
+        return !!window.AppBridge.hasUnlidKey();
+      } catch (error) {
+        return settingsHasKey;
+      }
+    }
+    return settingsHasKey;
+  }
+
+  function nativeSaveUnlidKey(value) {
+    if (window.AppBridge && typeof window.AppBridge.saveUnlidKey === 'function') {
+      window.AppBridge.saveUnlidKey(value);
+      return true;
+    }
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.unlid_save) {
+      window.webkit.messageHandlers.unlid_save.postMessage(value);
+      return true;
+    }
+    return false;
+  }
+
+  function nativeClearUnlidKey() {
+    if (window.AppBridge && typeof window.AppBridge.clearUnlidKey === 'function') {
+      window.AppBridge.clearUnlidKey();
+      return true;
+    }
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.unlid_clear) {
+      window.webkit.messageHandlers.unlid_clear.postMessage('');
+      return true;
+    }
+    return false;
+  }
+
+  function openSettings() {
+    settingsHasKey = nativeHasUnlidKey();
+    updateKeyStatus();
+    setKeyFeedback('');
+    unlidKeyInput.value = '';
+    settingsModal.hidden = false;
+    if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      unlidKeyInput.focus();
+    }
+  }
+
+  let timer = null;
+  qEl.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(render, 60);
+  });
+  sortEl.addEventListener('change', render);
+  document.getElementById('clear').addEventListener('click', () => {
+    qEl.value = '';
+    qEl.focus();
+    render();
+  });
+  refreshEl.addEventListener('click', requestRefresh);
+  settingsEl.addEventListener('click', openSettings);
+  settingsClose.addEventListener('click', () => { settingsModal.hidden = true; });
+  settingsRefresh.addEventListener('click', () => requestRefresh());
+  themeChoices.forEach((button) => {
+    button.addEventListener('click', () => setThemeChoice(button.dataset.themeChoice));
+  });
+  document.querySelectorAll('[data-lang-choice]').forEach((button) => {
+    button.addEventListener('click', () => setLangChoice(button.dataset.langChoice));
+  });
+  unlidKeyInput.addEventListener('input', () => setKeyFeedback(''));
+  keySave.addEventListener('click', () => {
+    const value = unlidKeyInput.value.trim();
+    if (!value) {
+      setKeyFeedback(t('keyFeedbackEmpty'), true);
+      return;
+    }
+    if (!nativeSaveUnlidKey(value)) {
+      setKeyFeedback(t('keyFeedbackSaveUnavailable'), true);
+      return;
+    }
+    settingsHasKey = true;
+    unlidKeyInput.value = '';
+    updateKeyStatus();
+    setKeyFeedback(t('keyFeedbackSaved'));
+    setStatus(t('statusKeySaved'), false);
+  });
+  keyDelete.addEventListener('click', () => {
+    if (!nativeClearUnlidKey()) {
+      setKeyFeedback(t('keyFeedbackDeleteUnavailable'), true);
+      return;
+    }
+    settingsHasKey = false;
+    updateKeyStatus();
+    setKeyFeedback(t('keyFeedbackDeleted'));
+    setStatus(t('statusKeyDeleted'), false);
+  });
+  alertBannerOk.addEventListener('click', () => {
+    appState.triggered = [];
+    renderAlertBanner();
+    nativeClearTriggered();
+  });
+  alertMetric.addEventListener('change', updateAlertCurrent);
+  alertSave.addEventListener('click', () => {
+    if (!alertRow) return;
+    const below = Number(String(alertThreshold.value).replace(',', '.'));
+    if (!Number.isFinite(below) || below <= 0) {
+      setStatus(t('statusInvalidThreshold'), true);
+      return;
+    }
+    const alert = {
+      provider: alertRow.provider,
+      id: alertRow.id,
+      name: alertRow.name,
+      metric: alertMetric.value,
+      below: below,
+      enabled: true
+    };
+    if (!nativeSaveAlert(alert)) {
+      setStatus(t('statusAlertsUnavailable'), true);
+      return;
+    }
+    closeModals();
+    setStatus(t('statusAlertSaved'), false);
+  });
+  alertDelete.addEventListener('click', () => {
+    if (!alertRow) return;
+    const metric = alertMetric.value;
+    if (!nativeDeleteAlert(alertRow.provider, alertRow.id, metric)) {
+      setStatus(t('statusAlertsUnavailable'), true);
+      return;
+    }
+    closeModals();
+    setStatus(t('statusAlertDeleted'), false);
+  });
+  document.getElementById('historyClose').addEventListener('click', closeModals);
+  document.getElementById('alertClose').addEventListener('click', closeModals);
+  document.getElementById('alertCancel').addEventListener('click', closeModals);
+  [historyModal, alertModal, settingsModal].forEach((modal) => {
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModals();
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeModals();
+  });
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+  }
+
+  window.setPriceData = setData;
+  window.setUpdateStatus = setStatus;
+  window.setAppState = setAppState;
+  window.setSettingsState = setSettingsState;
+
+  applyTheme();
+  applyLanguage();
+  setSettingsState({ hasKey: false });
+  setAppState({ history: {}, alerts: [], triggered: [] });
+  setData(window.PRICE_DATA || { rows: [], providers: [], generated: null });
+})();
+</script>
+</body>
+</html>

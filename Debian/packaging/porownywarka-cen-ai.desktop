@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Porównywarka cen AI
+GenericName=Porównywarka cen modeli AI
+Comment=Porównuj ceny modeli AI u providerów Venice.ai, OpenRouter, Unlid, DeepInfra i nanoGPT
+Exec=porownywarka-cen-ai
+Icon=porownywarka-cen-ai
+Terminal=false
+Categories=Utility;GTK;
+Keywords=AI;LLM;ceny;porównywarka;API;
+StartupWMClass=porownywarka-cen-ai

@@ -1,0 +1,22 @@
+# Artefakty budowy
+Android/android/build/
+Android/android/assets/
+Android/android/CenyModeliAI.apk
+Android/android/CenyModeliAI.apk.idsig
+Debian/build/
+Debian/app/index.html
+
+# Python
+__pycache__/
+*.pyc
+
+# Klucze podpisujace — nigdy do repozytorium publicznego.
+# Wlasna kopia debug.keystore zostaje lokalnie; build_apk.sh odtworzy
+# nowy klucz, jesli pliku brak (wtedy APK nie zaktualizuje starszej instalacji).
+Android/android/debug.keystore
+*.keystore
+*.jks
+*.p12
+
+# Lokalne smieci
+.trash/

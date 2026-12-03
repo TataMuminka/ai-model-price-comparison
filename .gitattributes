@@ -1,0 +1,11 @@
+# Normalizacja koncow linii i pliki binarne
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.svg text
+*.apk binary
+*.deb binary
+*.jar binary
+*.keystore binary
+*.jks binary

@@ -1,0 +1,11 @@
+[Unit]
+Description=Porównywarka cen AI — cotygodniowa aktualizacja
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+RandomizedDelaySec=1h
+AccuracySec=1h
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Porównywarka cen AI</string>
+    <string name="crash_title">Poprzednie uruchomienie zakończyło się błędem</string>
+    <string name="ok">OK</string>
+    <string name="alert_save_failed">Nie udało się zapisać alertu.</string>
+    <string name="unlid_title">Klucz Unlid (opcjonalny)</string>
+    <string name="unlid_hint_replace">Wpisz nowy klucz, aby zastąpić</string>
+    <string name="unlid_hint_new">ul-...</string>
+    <string name="unlid_message_has_key">Klucz jest zapisany i nie jest wyświetlany. Wpisz nowy, aby go zastąpić, albo usuń. Klucz służy tylko do GET /v1/models.</string>
+    <string name="unlid_message_no_key">Klucz służy tylko do GET /v1/models. Bez klucza aplikacja scrapuje publiczną stronę Unlid. Klucz zostanie zaszyfrowany kluczem z Android Keystore.</string>
+    <string name="save">Zapisz</string>
+    <string name="delete">Usuń</string>
+    <string name="cancel">Anuluj</string>
+    <string name="key_unchanged">Klucz bez zmian.</string>
+    <string name="key_empty">Nie wpisano klucza.</string>
+</resources>
