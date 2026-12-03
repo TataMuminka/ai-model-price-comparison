@@ -10,6 +10,7 @@ w repozytorium `fdroiddata`.
 | --- | --- |
 | Metadane aplikacji | `fdroid/metadata/pl.rozmowa.cenymodeli.yml` |
 | Teksty listingu (EN, PL) | `fastlane/metadata/android/{en-US,pl-PL}/` |
+| Treść merge requestu | `docs/fdroid-mr-description.md` |
 | Ikona 512×512 | `fastlane/metadata/android/en-US/images/icon.png` |
 | Zrzuty ekranu | `fastlane/metadata/android/{en-US,pl-PL}/images/phoneScreenshots/` |
 | Budowa bez podpisu | `SIGN_APK=0 ./Android/android/build_apk.sh` |
@@ -69,6 +70,30 @@ w repozytorium `fdroiddata`.
 
 7. Po scaleniu pierwsza budowa trafia do poczekalni; F-Droid publikuje ją
    po własnej weryfikacji i podpisuje **własnym kluczem**.
+
+## Zgłoszenie przez stronę GitLaba (bez terminala)
+
+Ten wariant nie wymaga instalowania `glab` ani klonowania repozytorium.
+
+1. **Załóż konto** na `https://gitlab.com/users/sign_up` (darmowe, bez karty).
+   Można też użyć przycisku „Sign in with GitHub”. Potwierdź e-mail; jeśli
+   GitLab poprosi o numer telefonu, to standardowa weryfikacja anty-spamowa.
+2. **Zrób fork** `https://gitlab.com/fdroid/fdroiddata` — przycisk **Fork**
+   w prawym górnym rogu, jako przestrzeń nazw wybierz swoje konto.
+   Fork jest duży, utworzenie może potrwać kilkadziesiąt sekund.
+3. W swoim forku wejdź do katalogu **`metadata/`** i wybierz
+   **+ → New file**. Nazwa pliku: `pl.rozmowa.cenymodeli.yml`.
+4. Wklej zawartość `fdroid/metadata/pl.rozmowa.cenymodeli.yml` z tego
+   repozytorium.
+5. Na dole strony: **Commit changes** → wybierz **Create a new branch**,
+   nazwa np. `add-pl.rozmowa.cenymodeli`. Zaznacz **Start a new merge request**.
+6. W tytule wpisz `New app: AI Model Prices`, w opis wklej treść z
+   `docs/fdroid-mr-description.md`.
+7. Wyślij MR. Recenzent może poprosić o poprawki — odpowiadaj w wątku,
+   poprawki wnoś kolejnymi commitami na tej samej gałęzi.
+
+Po scaleniu pierwsza budowa trafia do poczekalni i pojawia się w indeksie
+po weryfikacji F-Droid.
 
 ## Ważne: podpis i aktualizacje
 
