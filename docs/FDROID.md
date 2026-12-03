@@ -117,9 +117,20 @@ Przy każdej nowej wersji:
 4. zbuduj i przetestuj APK,
 5. oznacz tag (np. `v2.2`),
 6. dodaj nowy wpis w `Builds:` w metadanych (stare wpisy zostają — historia
-   budów nie jest usuwana),
+   budów nie jest usuwana), w polu `commit` podaj **pełny hash** commita,
+   nie nazwę taga,
 7. zaktualizuj `CurrentVersion` i `CurrentVersionCode`,
 8. otwórz merge request w `fdroiddata`.
+
+W metadanych **nie umieszczaj** `Summary`, `Description`, `Changelog` ani
+obrazów — F-Droid bierze je z katalogu `fastlane/` w repozytorium źródłowym.
+
+## Wymóg 3 miesięcy rozwoju
+
+Polityka F-Droid (Quality Control, punkt 6) wymaga, by aplikacja była
+aktywnie rozwijana od co najmniej 3 miesięcy. Projekt rozpoczęty
+2026-11-05 nie spełniał tego warunku przy pierwszym zgłoszeniu (MR `!60383`).
+Po upływie 3 miesięcy wystarczy ponownie otworzyć MR z aktualnymi metadanymi.
 
 ## Walidacja metadanych
 

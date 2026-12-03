@@ -14,22 +14,6 @@ Changelog:
   https://github.com/TataMuminka/ai-model-price-comparison/blob/HEAD/CHANGELOG.md
 
 AutoName: AI Model Prices
-Summary: Compare AI model prices from five providers
-Description: |-
-  Type a model name and see input, output and cache prices per 1M tokens
-  from Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
-
-  Prices are fetched directly from the providers' public APIs. There is no
-  server, no account and no telemetry. A price snapshot is embedded in the
-  app, so browsing works offline.
-
-  Each model has a price history chart (up to 60 points) and a price-drop
-  alert. Prices refresh at startup when the cache is older than 7 days, in a
-  weekly background job, and on demand.
-
-  The interface is available in English and Polish, with light and dark
-  themes. An optional Unlid API key, encrypted with the Android Keystore,
-  can be used instead of scraping the public page.
 
 RepoType: git
 Repo: https://github.com/TataMuminka/ai-model-price-comparison
@@ -37,7 +21,7 @@ Repo: https://github.com/TataMuminka/ai-model-price-comparison
 Builds:
   - versionName: '2.1'
     versionCode: 12
-    commit: v2.1
+    commit: 00c5990d6fd8e3061c76bee3c6b340ced45c1ae5
     subdir: Android/android
     sudo:
       - apt-get update
