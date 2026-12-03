@@ -1,0 +1,52 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [2.1] - 2026-12-03
+
+### Added
+
+- English interface with Polish translation; language selector (Auto / Polski / English) in Settings.
+- Android string resources with English defaults and `values-pl` translations.
+- F-Droid metadata, fastlane listing and packaging documentation.
+- Configurable APK signing via `KEYSTORE`, `STORE_PASS`, `KEY_ALIAS`, `KEY_PASS`; `SIGN_APK=0` builds an unsigned APK.
+- Automatic JDK detection (`JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, Android Studio `jbr`, `/usr/lib/jvm`) shared by all build scripts.
+- Git repository, `.gitattributes` and an expanded `.gitignore`.
+
+### Changed
+
+- Status messages are passed from the native layer as message codes and translated in the web UI.
+- The desktop window title follows the HTML document title, so it changes with the selected language.
+- Numbers and dates are formatted according to the selected language.
+- Version bumped: Android `versionName 2.1` / `versionCode 12`, Debian `2.1.0`.
+
+### Fixed
+
+- Replaced deprecated `Gtk.Window.set_wmclass` with `GLib.set_prgname` and `Gdk.set_program_class`.
+- Replaced deprecated `WebKit2.WebView.run_javascript` with `evaluate_javascript`, keeping a fallback for WebKitGTK older than 2.40.
+
+### Security
+
+- The debug keystore is no longer part of the repository; builds create a local one when missing.
+
+## [2.0] - 2026-11-14
+
+### Added
+
+- Price history (up to 60 points per model) and price-drop alerts.
+- Optional Unlid API key: Android Keystore on Android, libsecret or a `0600` file on Debian.
+- Light/dark theme with Auto mode.
+- Weekly background updates: `JobScheduler` on Android, systemd user timer on Debian.
+- Offline snapshot embedded in `index.html`.
+- Crash logging on Android.
+
+## [1.0] - 2026-11-05
+
+### Added
+
+- Initial release: price comparison for Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
+- Android APK and Debian `.deb` built from a shared HTML interface.

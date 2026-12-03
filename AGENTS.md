@@ -33,7 +33,7 @@ Jeśli `check_env.sh` zgłasza braki, zainstaluj zależności według `MIGRACJA.
 - `Android/update.sh` — uruchamia `build.py`.
 - `Android/update_all.sh` — odświeża dane i buduje APK; `--offline` pomija pobieranie.
 - `Android/start.sh` — otwiera `index.html` w przeglądarce.
-- `Android/android/` — źródła Java, manifest, `build_apk.sh`, `sdk_env.sh` (wykrywanie SDK i JDK), `debug.keystore`.
+- `Android/android/` — źródła Java, manifest, `build_apk.sh`, `sdk_env.sh` (wykrywanie SDK i JDK), `res/values/strings.xml` (angielski) i `res/values-pl/strings.xml` (polski).
 - `Android/CenyModeliAI-v<wersja>.apk` — gotowy APK; `CenyModeliAI.apk` to alias najnowszej wersji.
 
 Kod Java (`Android/android/java/pl/rozmowa/cenymodeli/`):
@@ -58,6 +58,16 @@ Kod Java (`Android/android/java/pl/rozmowa/cenymodeli/`):
 - `Debian/build_deb.sh` — buduje `.deb`.
 - `Debian/run.sh` — uruchamia aplikację bez instalacji.
 - `Debian/PorownywarkaCenAI_<wersja>_all.deb` — gotowy pakiet.
+- `Debian/Instalatory/` — archiwum wydanych pakietów `.deb`, uzupełniane automatycznie przez `build_deb.sh`. Zostawić.
+
+### Publikacja
+
+- `README.md` — dokumentacja po angielsku (główna dla GitHuba), `README.pl.md` — po polsku.
+- `CHANGELOG.md` — historia zmian (Keep a Changelog).
+- `docs/screenshots/` — zrzuty ekranu aplikacji desktopowej (EN, PL).
+- `docs/FDROID.md` — instrukcja zgłoszenia do F-Droid.
+- `fdroid/metadata/pl.rozmowa.cenymodeli.yml` — metadane do `fdroiddata`.
+- `fastlane/metadata/android/{en-US,pl-PL}/` — teksty i obrazy listingu sklepu.
 
 ### Narzędzia projektu
 
@@ -65,6 +75,14 @@ Kod Java (`Android/android/java/pl/rozmowa/cenymodeli/`):
 - `verify.sh` — składnia bash/Python + `check_env.sh`; `--build` dodatkowo buduje offline.
 - `export_project.sh` — tworzy archiwum do przeniesienia na inną maszynę.
 - `MIGRACJA.md` — instrukcja przenoszenia i typowe problemy.
+- `.github/workflows/ci.yml` — CI: składnia, kontrola środowiska i budowa offline.
+
+### Tłumaczenia
+
+- Interfejs web (wspólny dla Androida i Debiana): obiekt `I18N` w `Android/template.html`, klucze `pl` i `en`. Wybór języka w Ustawieniach (`localStorage['app-lang']`: `auto`/`pl`/`en`).
+- Teksty natywne Androida: `res/values/strings.xml` (angielski, domyślny) i `res/values-pl/strings.xml`.
+- Komunikaty statusu z Pythona i Javy są przekazywane jako kody (`{code, params}`) i tłumaczone w warstwie HTML — nie dodawaj gotowych zdań w kodzie natywnym.
+- Tytuł okna Debiana pochodzi z `document.title`, więc zmienia się razem z językiem.
 
 ## Komendy
 
@@ -106,7 +124,8 @@ python3 -m py_compile <plik.py> # składnia Pythona
 - Android: `android:versionName` i `android:versionCode` w `Android/android/AndroidManifest.xml`.
 - Debian: `Version:` w `Debian/packaging/control`.
 - `Debian/build_deb.sh` i `build_all.sh` czytają wersję z `control`.
-- Przy podnoszeniu wersji zaktualizuj **oba** miejsca. Nazwa APK wynika z manifestu, nazwa `.deb` z `control`.
+- Przy podnoszeniu wersji zaktualizuj **oba** miejsca oraz wpis w `CHANGELOG.md` i `Builds:` w metadanych F-Droid. Nazwa APK wynika z manifestu, nazwa `.deb` z `control`.
+- Wydanie na GitHubie: tag `v<wersja>` (np. `v2.1`) zgodny z polem `commit` w metadanych F-Droid.
 
 ## Pliki generowane — nie edytuj ręcznie
 
@@ -121,13 +140,14 @@ Zmiany w UI rób w `Android/template.html`, potem uruchom `python3 Android/build
 
 ## Ważne zasady
 
-- **Nie usuwaj `Android/android/debug.keystore`.** Tym kluczem podpisywane są APK. Bez niego nowa wersja nie zainstaluje się jako aktualizacja na telefonie. To klucz debug, ale nie publikuj go w publicznym repozytorium bez potrzeby.
+- **Klucz podpisujący nie jest w repozytorium.** `Android/android/debug.keystore` jest w `.gitignore`. Zachowaj własną kopię — bez tego samego klucza nowa wersja APK nie zainstaluje się jako aktualizacja. `build_apk.sh` tworzy nowy klucz, jeśli pliku brakuje. Do F-Droida buduj z `SIGN_APK=0` (F-Droid podpisuje własnym kluczem).
 - **Nie commituj kluczy API.** Klucz Unlid jest opcjonalny i wpisywany w Ustawieniach. Na Debianie trafia do keyringu albo `~/.config/porownywarka-cen-ai/unlid_key` (0600).
 - **Nie hardcoduj ścieżek do SDK ani JDK.** `build_apk.sh` wykrywa SDK przez `ANDROID_HOME`/`ANDROID_SDK_ROOT` i typowe lokalizacje, a JDK przez `JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, `jbr` i `/usr/lib/jvm` — oba przez funkcje z `Android/android/sdk_env.sh` (`find_android_sdk`, `find_jdk`, `use_jdk`).
 - **Nie zakładaj sieci.** `--offline` ma działać z istniejącym `index.html`.
 - **Nie edytuj wygenerowanych plików**, jeśli zmiana należy do szablonu lub źródeł.
 - **Gotowe APK/DEB są częścią projektu.** Nie usuwaj ich bez potrzeby; przebudowa nadpisuje pliki.
-- **Zachowaj styl:** Python 3.8+, tylko biblioteka standardowa; bash `set -euo pipefail`; komunikaty UI i dokumentacja po polsku; identyfikatory w kodzie po angielsku.
+- **Zachowaj styl:** Python 3.8+, tylko biblioteka standardowa; bash `set -euo pipefail`; komunikaty UI przez tłumaczenia (patrz „Tłumaczenia”), identyfikatory w kodzie po angielsku. Dokumentacja: `README.md` po angielsku, `README.pl.md` i `AGENTS.md`/`MIGRACJA.md` po polsku.
+- **Commity:** Conventional Commits, po angielsku, atomowo. Tożsamość gita ustawiona lokalnie w repo (`tatamuminka <tatamuminka@users.noreply.github.com>`).
 
 ## Duplikacja logiki providerów
 
@@ -163,9 +183,11 @@ Projekt nie ma testów jednostkowych. Weryfikacja:
 
 Nie uznawaj zadania za skończone, jeśli `verify.sh` lub build nie przechodzi.
 
-## Stan projektu (na 2026-11-19)
+## Stan projektu (na 2026-12-03)
 
-- Wersja Debian: `2.0.0`; Android: `2.0` (`versionCode 11`).
+- Wersja Debian: `2.1.0`; Android: `2.1` (`versionCode 12`).
 - Gotowe APK/DEB są w projekcie.
-- Ostatnia weryfikacja: `./check_env.sh` exit 0; `./build_all.sh --offline` w kopii zbudował APK i `.deb`.
-- Katalog nie jest repozytorium git.
+- Repozytorium git zainicjowane, gałąź `main`, klucz podpisujący poza repozytorium.
+- Interfejs w wersjach EN/PL, wybór języka w Ustawieniach.
+- Metadane F-Droid i fastlane przygotowane; publikacja wymaga ręcznego MR do `fdroiddata` (patrz `docs/FDROID.md`).
+- Ostatnia weryfikacja: `./verify.sh` exit 0; `./build_all.sh --offline` zbudował APK 2.1 i `.deb` 2.1.0; APK 2.1 zainstalowany i sprawdzony na emulatorze (API 36), UI EN/PL.

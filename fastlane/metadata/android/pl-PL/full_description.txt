@@ -1,0 +1,23 @@
+Porównuj ceny modeli AI u Venice.ai, OpenRouter, Unlid, DeepInfra i nanoGPT.
+
+Wpisz nazwę modelu, a aplikacja pokaże ceny input, output i cache za 1 mln tokenów. Filtruj po providerach, sortuj po cenie lub nazwie i otwieraj wykres historii cen dla każdego modelu.
+
+NAJWAŻNIEJSZE FUNKCJE
+
+- Pięciu providerów na jednej liście: Venice.ai, OpenRouter, Unlid, DeepInfra i nanoGPT.
+- Snapshot offline: przeglądanie działa bez połączenia z siecią.
+- Automatyczne aktualizacje: ceny odświeżają się przy starcie, gdy dane są starsze niż 7 dni, co tydzień w tle i na żądanie.
+- Odporne pobieranie: każdy provider jest pobierany osobno, z ponowieniami; źródło, które zawiedzie, zachowuje ostatnie dobre dane.
+- Historia cen: do 60 punktów na model, zapisywanych przy zmianie ceny lub raz w tygodniu.
+- Alerty cenowe: banner, gdy cena spadnie poniżej progu.
+- Interfejs po angielsku i polsku, motyw jasny i ciemny.
+
+PRYWATNOŚĆ
+
+Bez kont, analityki, reklam i trackerów. Zapytania trafiają wyłącznie do publicznych endpointów providerów. Opcjonalny klucz Unlid jest szyfrowany kluczem z Android Keystore i służy tylko do odczytu listy modeli.
+
+Aplikacja prosi wyłącznie o uprawnienia INTERNET i RECEIVE_BOOT_COMPLETED.
+
+LICENCJA
+
+GPL-3.0-or-later. Kod źródłowy jest dostępny na GitHubie.

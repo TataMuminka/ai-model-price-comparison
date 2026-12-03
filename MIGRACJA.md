@@ -18,7 +18,7 @@ Można też skopiować cały katalog ręcznie, np. `cp -a` albo przez `rsync`. W
 - `Android/android/build/`, `Android/android/assets/`, `Debian/build/`,
 - `Debian/app/index.html` (generowany przez `Debian/run.sh`).
 
-**Ważne:** zachowaj `Android/android/debug.keystore`. To klucz, którym podpisywane są APK. Bez niego nowa wersja nie zainstaluje się jako aktualizacja na telefonie — trzeba będzie odinstalować starą aplikację (i stracić jej dane). To klucz debug, ale nie publikuj go w publicznym repozytorium bez potrzeby.
+**Ważne:** zachowaj `Android/android/debug.keystore`. To klucz, którym podpisywane są APK. Bez niego nowa wersja nie zainstaluje się jako aktualizacja na telefonie — trzeba będzie odinstalować starą aplikację (i stracić jej dane). Klucz **nie jest** commitowany (jest w `.gitignore`), więc klon repozytorium z GitHuba go nie zawiera — zachowaj własną kopię. `build_apk.sh` odtworzy nowy klucz, jeśli pliku brakuje.
 
 ## 2. Wymagania
 
@@ -80,10 +80,10 @@ cd Debian && ./build_deb.sh
 Debian:
 
 ```bash
-sudo apt install ./Debian/PorownywarkaCenAI_2.0.0_all.deb
+sudo apt install ./Debian/PorownywarkaCenAI_2.1.0_all.deb
 ```
 
-Android: skopiuj `Android/CenyModeliAI-v2.0.apk` na telefon i otwórz plik.
+Android: skopiuj `Android/CenyModeliAI-v2.1.apk` na telefon i otwórz plik.
 
 ## 6. Typowe problemy
 
@@ -93,7 +93,7 @@ Android: skopiuj `Android/CenyModeliAI-v2.0.apk` na telefon i otwórz plik.
 | `javac: command not found` | Zainstaluj JDK 17/21. Wykrywanie obejmuje `JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, `jbr`, `/usr/lib/jvm`; jeśli JDK leży gdzie indziej, ustaw `JAVA_HOME`. |
 | `Brak ../Android/index.html` | Uruchom `./build_all.sh --offline` albo `python3 Android/build.py`. |
 | `dpkg-deb: command not found` | Zainstaluj `dpkg-dev`. |
-| APK nie aktualizuje się na telefonie | Użyj tego samego `debug.keystore`. Przy jego utracie odinstaluj starą wersję i zainstaluj nową. |
+| APK nie aktualizuje się na telefonie | Użyj tego samego `debug.keystore`. Przy jego utracie odinstaluj starą wersję i zainstaluj nową. Wersja z F-Droid jest podpisana innym kluczem — również wymaga odinstalowania. |
 | Brak WebKitGTK | `gir1.2-webkit2-4.1` (Debian 12/13) lub `gir1.2-webkit2-4.0` (Debian 12). |
 | Brak `python3-gi` | `sudo apt install python3-gi gir1.2-gtk-3.0`. |
 

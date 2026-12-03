@@ -1,101 +1,142 @@
-# Porównywarka cen AI
+# AI Price Comparison
 
-Projekt w dwóch wersjach:
+**English** · [Polski](README.pl.md)
 
-- **`Android/`** — aplikacja na Androida (APK + źródła + generator danych),
-- **`Debian/`** — aplikacja desktopowa dla Debiana (pakiet `.deb` + źródła).
+Compare AI model prices across **Venice.ai**, **OpenRouter**, **Unlid**, **DeepInfra** and **nanoGPT** — on Android and on the Linux desktop.
 
-Interfejs jest ten sam: wpisujesz nazwę modelu, a aplikacja pokazuje ceny u **Venice.ai**, **OpenRouter**, **Unlid**, **DeepInfra** i **nanoGPT**.
+Type a model name and the app shows input, output and cache prices per 1M tokens, with history charts and price-drop alerts. Prices are fetched directly from the providers' public APIs: no server, no account, no telemetry.
 
-## Automatyczna aktualizacja
+![Desktop app](docs/screenshots/desktop-en.png)
 
-Obie aplikacje pobierają ceny **bezpośrednio z publicznych API providerów** — bez GitHuba, serwera i konta. Przy starcie sprawdzają, czy lokalny cache jest starszy niż 7 dni; jeśli tak, pobierają nowe dane. Przycisk **„Sprawdź aktualizacje”** wymusza odświeżenie. Jeśli internetu nie ma, używany jest ostatni cache, a potem wbudowany snapshot.
+## Features
 
-Stabilność:
+- **Two builds, one UI** — an Android APK and a Debian desktop package share the same HTML interface.
+- **Offline first** — a price snapshot is embedded in the app; it works without a network connection.
+- **Self-updating** — prices are refreshed at startup when the cache is older than 7 days, weekly in the background, and on demand with the refresh button.
+- **Resilient fetching** — each provider is fetched separately with three attempts and backoff. A failed provider keeps its last good data and is reported in the status bar.
+- **Price history** — up to 60 points per model, recorded when a price changes or once a week.
+- **Price alerts** — notify when a price drops below a threshold; hits are shown as a banner after the next update.
+- **English and Polish** — English by default, Polish selectable in Settings (Auto follows the system language).
+- **Light and dark theme** — Auto, Light or Dark.
+- **No telemetry, no trackers, no Google services.**
 
-- każdy provider jest pobierany osobno — awaria jednego źródła nie blokuje pozostałych,
-- nieudane pobranie jest ponawiane 3 razy (1 s, 2 s),
-- dla providera, który zawiódł, zostają ostatnie dobre dane z cache,
-- UI pokazuje, które źródła zawiodły.
+## Install
 
-Aktualizacja działa też w tle co tydzień: `JobScheduler` na Androidzie i timer systemd użytkownika na Debianie.
+### Android
 
-### Historia i alerty
-
-Każdy model ma przyciski **Historia** i **Alert**. Historia zapisuje do 60 punktów cenowych (nowy punkt przy zmianie ceny lub co tydzień). Alerty są sprawdzane po każdej aktualizacji, a trafienia pokazują się jako banner po otwarciu aplikacji.
-
-### Opcjonalny klucz Unlid
-
-Unlid można pobierać przez publiczną stronę (scraping) albo przez `GET /v1/models` z kluczem. Klucz jest opcjonalny i służy **tylko do odczytu listy modeli**:
-
-- Android: ikona **Ustawienia** (⚙) w prawym górnym rogu; klucz jest szyfrowany kluczem z Android Keystore i po zapisaniu niewidoczny (tylko zamiana/usunięcie),
-- Debian: ikona **Ustawienia** (⚙) w aplikacji lub `UNLID_API_KEY`; klucz trafia do systemowego keyringu, a gdy go brak — do pliku `0600`,
-- brak klucza = automatyczny powrót do scrapingu.
-
-### Motyw
-
-Obie wersje mają jasny i ciemny motyw. Domyślnie wybierany jest motyw systemowy, a sekcja **Motyw** w oknie **Ustawienia** pozwala przełączać auto / jasny / ciemny. Ustawienie jest zapamiętywane lokalnie.
-
-## Gotowe pliki
-
-- Android: `Android/CenyModeliAI-v<wersja>.apk` (np. `CenyModeliAI-v2.0.apk`); `CenyModeliAI.apk` to alias najnowszej wersji
-- Debian: `Debian/PorownywarkaCenAI_2.0.0_all.deb`
-
-## Budowanie wszystkiego
+Requirements: Android 7.0 (API 24) or newer.
 
 ```bash
-./build_all.sh
+adb install Android/CenyModeliAI-v2.1.apk
 ```
 
-Skrypt:
+Or copy `Android/CenyModeliAI-v2.1.apk` to the phone and open it.
 
-1. odświeża ceny i buduje APK w `Android/`,
-2. buduje pakiet `.deb` w `Debian/`.
+> Updates must be signed with the same key as the installed version. Builds from this repository use a local debug keystore, which is **not** committed. If you build your own APK, you may need to uninstall the previous version first.
 
-## Osobno
-
-Android:
+### Debian / Ubuntu
 
 ```bash
-cd Android
-./update_all.sh          # odświeża ceny i buduje APK
-./update_all.sh --offline # buduje APK z istniejącego index.html
+sudo apt install ./Debian/PorownywarkaCenAI_2.1.0_all.deb
 ```
 
-Debian:
+Runtime dependencies: `python3-gi`, `gir1.2-gtk-3.0`, `gir1.2-webkit2-4.1` (or `-4.0`), optionally `gir1.2-secret-1` for the keyring.
+
+Without installing:
 
 ```bash
-cd Debian
-./build_deb.sh
+./Debian/run.sh
 ```
 
-## Przenoszenie na nową maszynę
+## Build from source
 
-Projekt jest samowystarczalny: nie ma bazy danych, serwera ani konta. Wystarczy skopiować katalog i mieć narzędzia systemowe.
+Requirements: Python 3.8+ (standard library only), JDK 17 or 21, Android SDK (`build-tools` with `aapt2`, `d8`, `zipalign`, `apksigner`; platform `android-35` or newer), `zip`, `dpkg-deb`.
 
 ```bash
-./export_project.sh   # archiwum .tar.gz w katalogu nadrzędnym
-./check_env.sh        # po skopiowaniu: sprawdzenie narzędzi i wersji
-./verify.sh           # składnia + środowisko
-./build_all.sh        # budowa APK i .deb
+./check_env.sh              # verify the toolchain, prints install hints
+./verify.sh                 # syntax + environment checks
+./build_all.sh              # refresh prices, build APK and .deb
+./build_all.sh --offline    # build from the existing snapshot, no network
 ```
 
-`./build_all.sh --offline` pomija pobieranie cen i używa istniejącego `Android/index.html` — przydatne, gdy nowa maszyna nie ma internetu.
+Individually:
 
-Zachowaj `Android/android/debug.keystore` — bez tego samego klucza nowa wersja APK nie zainstaluje się jako aktualizacja. Szczegóły, lista zależności i typowe problemy: `MIGRACJA.md` w katalogu projektu.
+```bash
+cd Android && ./update_all.sh          # refresh prices and build the APK
+cd Android && ./update_all.sh --offline # build the APK from the existing index.html
+cd Debian  && ./build_deb.sh           # build the .deb (requires Android/index.html)
+```
 
-## Praca nad projektem
+The Android SDK is detected from `ANDROID_HOME`, `ANDROID_SDK_ROOT` and common locations. The JDK is detected from `JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, the Android Studio `jbr` and `/usr/lib/jvm`; JDK 17 is preferred, then 21.
 
-Instrukcje dla agentów i deweloperów: `AGENTS.md`. Szybka weryfikacja: `./verify.sh` (składnia + środowisko) albo `./verify.sh --build` (dodatkowo buduje offline).
+### Signing
 
-## Wymagania
+`Android/android/build_apk.sh` signs with `Android/android/debug.keystore` by default and creates one if missing. Override with environment variables:
 
-- **Wspólne:** Python 3.8+ (tylko biblioteka standardowa), `zip`.
-- **Android:** Android SDK (`build-tools` z `aapt2`, `d8`, `zipalign`, `apksigner`; platforma `android-35` lub nowsza) i JDK 17/21.
-- **Debian:** `dpkg-deb` (pakiet `dpkg-dev`), `python3-gi`, `gir1.2-gtk-3.0`, `gir1.2-webkit2-4.1` lub `gir1.2-webkit2-4.0` (do działania aplikacji).
+```bash
+KEYSTORE=/path/to/release.keystore \
+STORE_PASS=... KEY_ALIAS=... KEY_PASS=... \
+  ./build_apk.sh
 
-SDK i JDK są wykrywane automatycznie: SDK z `ANDROID_HOME`, `ANDROID_SDK_ROOT` i typowych miejsc; JDK z `JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, `jbr` z Android Studio i `/usr/lib/jvm`. Preferowany jest JDK 17, potem 21. `./check_env.sh` sprawdza całość i podaje komendy instalacji.
+SIGN_APK=0 ./build_apk.sh   # unsigned APK (e.g. for F-Droid)
+```
 
-## Licencja
+## How updates work
 
-Kod jest udostępniany na licencji **GPL-3.0-or-later**. Jeśli chcesz inną licencję (np. MIT/Apache-2.0), można ją zmienić przed publikacją.
+| Platform | Startup | Background | On demand |
+| --- | --- | --- | --- |
+| Android | refresh if cache older than 7 days | weekly `JobScheduler` job | refresh button |
+| Debian | refresh if cache older than 7 days | systemd user timer, weekly | refresh button |
+
+If the network is unavailable, the last cache is used, then the embedded snapshot. A provider that fails keeps its previous data.
+
+## Unlid API key (optional)
+
+Unlid prices come from the public page. Optionally, `GET /v1/models` can be used with an API key, which is only ever used for that read-only request:
+
+- **Android** — encrypted with the Android Keystore; after saving it is not displayed, only replaceable or removable.
+- **Debian** — stored in the system keyring, or in `~/.config/porownywarka-cen-ai/unlid_key` (mode `0600`) when no keyring is available. `UNLID_API_KEY` also works.
+
+Without a key, the app falls back to scraping the public page.
+
+## Data locations (Debian)
+
+- price cache: `~/.local/share/porownywarka-cen-ai/prices.json`
+- history and alerts: `~/.local/share/porownywarka-cen-ai/price_state.json`
+- Unlid key fallback: `~/.config/porownywarka-cen-ai/unlid_key`
+
+Android data stays in the app's private storage; backup is disabled in the manifest.
+
+## Project layout
+
+```
+Android/          Android app, shared HTML UI and price snapshot generator
+  template.html   UI source — edit this, not index.html
+  index.html      generated standalone UI with embedded data
+  build.py        fetches prices, generates data.js/data.json/index.html
+  android/        Java sources, manifest, build_apk.sh, sdk_env.sh
+Debian/           GTK3 + WebKitGTK desktop app and .deb packaging
+  app/            Python sources (UI, updater, state, weekly timer)
+  packaging/      control, desktop file, icon, maintainer scripts
+  systemd/        weekly update timer and service
+docs/             screenshots and packaging notes
+fdroid/           F-Droid metadata (submission to fdroiddata)
+fastlane/         store listing texts and images
+```
+
+## F-Droid
+
+The app is prepared for F-Droid: free licence, no trackers, no proprietary dependencies, builds from source. Metadata is in [`fdroid/metadata/`](fdroid/metadata/) and the submission steps are described in [`docs/FDROID.md`](docs/FDROID.md).
+
+## Privacy
+
+- No analytics, no crash reporting, no advertising, no accounts.
+- Network requests go only to the five providers' public endpoints.
+- The only stored secret is the optional Unlid key, kept in the platform keystore or a `0600` file.
+- The Android manifest requests `INTERNET` and `RECEIVE_BOOT_COMPLETED` only.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+Provider names and trademarks belong to their respective owners. This project is not affiliated with any of them.

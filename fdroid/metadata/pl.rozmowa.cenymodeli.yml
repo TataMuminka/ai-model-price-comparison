@@ -1,0 +1,56 @@
+Categories:
+  - Internet
+License: GPL-3.0-or-later
+AuthorName: tatamuminka
+SourceCode: https://github.com/tatamuminka/porownywarka-cen-ai
+IssueTracker: https://github.com/tatamuminka/porownywarka-cen-ai/issues
+Changelog: https://github.com/tatamuminka/porownywarka-cen-ai/blob/HEAD/CHANGELOG.md
+
+AutoName: AI Price Comparison
+
+Summary: Compare AI model prices from five providers
+Description: |-
+  Type a model name and see input, output and cache prices per 1M tokens
+  from Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
+
+  Prices are fetched directly from the providers' public APIs. There is no
+  server, no account and no telemetry. A price snapshot is embedded in the
+  app, so browsing works offline.
+
+  Each model has a price history chart (up to 60 points) and a price-drop
+  alert. Prices refresh at startup when the cache is older than 7 days, in a
+  weekly background job, and on demand.
+
+  The interface is available in English and Polish, with light and dark
+  themes. An optional Unlid API key, encrypted with the Android Keystore,
+  can be used instead of scraping the public page.
+
+RepoType: git
+Repo: https://github.com/tatamuminka/porownywarka-cen-ai
+
+Builds:
+  - versionName: '2.1'
+    versionCode: 12
+    commit: v2.1
+    subdir: Android/android
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-17-jdk-headless zip
+    scandelete:
+      - Android/CenyModeliAI.apk
+      - Android/CenyModeliAI-v2.1.apk
+      - Debian/PorownywarkaCenAI_2.1.0_all.deb
+      - Debian/Instalatory/PorownywarkaCenAI_2.1.0_all.deb
+    build:
+      - export SIGN_APK=0 && ./build_apk.sh
+    output: ../CenyModeliAI-v2.1.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '2.1'
+CurrentVersionCode: 12
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Depends on the proprietary price APIs of Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
+    pl-PL: Korzysta z własnościowych API cenowych Venice.ai, OpenRouter, Unlid, DeepInfra i nanoGPT.

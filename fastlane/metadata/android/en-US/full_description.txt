@@ -1,0 +1,23 @@
+Compare AI model prices across Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
+
+Type a model name and the app shows input, output and cache prices per 1M tokens. Filter by provider, sort by price or name, and open a price history chart for every model.
+
+KEY FEATURES
+
+- Five providers in one list: Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
+- Offline snapshot: browsing works without a network connection.
+- Automatic updates: prices refresh at startup when data is older than 7 days, weekly in the background, and on demand.
+- Resilient fetching: each provider is fetched separately with retries; a failed source keeps its last good data.
+- Price history: up to 60 points per model, recorded when a price changes or once a week.
+- Price alerts: get a banner when a price drops below your threshold.
+- English and Polish interface, light and dark theme.
+
+PRIVACY
+
+No accounts, no analytics, no advertising, no trackers. Requests go only to the providers' public endpoints. The optional Unlid API key is encrypted with the Android Keystore and is used only to read the model list.
+
+The app requests only the INTERNET and RECEIVE_BOOT_COMPLETED permissions.
+
+LICENSE
+
+GPL-3.0-or-later. Source code is available on GitHub.
