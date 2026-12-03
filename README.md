@@ -1,4 +1,4 @@
-# AI Price Comparison
+# AI Model Prices
 
 **English** · [Polski](README.pl.md)
 

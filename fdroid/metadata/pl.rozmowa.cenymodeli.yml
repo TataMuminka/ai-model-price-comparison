@@ -2,11 +2,11 @@ Categories:
   - Internet
 License: GPL-3.0-or-later
 AuthorName: tatamuminka
-SourceCode: https://github.com/tatamuminka/porownywarka-cen-ai
-IssueTracker: https://github.com/tatamuminka/porownywarka-cen-ai/issues
-Changelog: https://github.com/tatamuminka/porownywarka-cen-ai/blob/HEAD/CHANGELOG.md
+SourceCode: https://github.com/TataMuminka/ai-model-price-comparison
+IssueTracker: https://github.com/TataMuminka/ai-model-price-comparison/issues
+Changelog: https://github.com/TataMuminka/ai-model-price-comparison/blob/HEAD/CHANGELOG.md
 
-AutoName: AI Price Comparison
+AutoName: AI Model Prices
 
 Summary: Compare AI model prices from five providers
 Description: |-
@@ -26,7 +26,7 @@ Description: |-
   can be used instead of scraping the public page.
 
 RepoType: git
-Repo: https://github.com/tatamuminka/porownywarka-cen-ai
+Repo: https://github.com/TataMuminka/ai-model-price-comparison
 
 Builds:
   - versionName: '2.1'

@@ -28,7 +28,7 @@ w repozytorium `fdroiddata`.
 ## Kroki zgłoszenia
 
 1. **Opublikuj repozytorium na GitHubie** pod adresem użytym w metadanych:
-   `https://github.com/tatamuminka/porownywarka-cen-ai`.
+   `https://github.com/TataMuminka/ai-model-price-comparison`.
    Jeśli adres będzie inny, popraw `SourceCode`, `Repo`, `IssueTracker`
    i `Changelog` w pliku metadanych oraz linki w `README.md` i `README.pl.md`.
 

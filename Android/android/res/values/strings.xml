@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AI Price Comparison</string>
+    <string name="app_name">AI Model Prices</string>
     <string name="crash_title">Previous launch ended with an error</string>
     <string name="ok">OK</string>
     <string name="alert_save_failed">Could not save the alert.</string>

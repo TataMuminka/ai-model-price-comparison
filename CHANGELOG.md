@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Status messages are passed from the native layer as message codes and translated in the web UI.
+- English app name is now “AI Model Prices”; the Polish name stays “Porównywarka cen AI”.
+- The Debian desktop entry is localized (`Name[pl]`, `Comment[pl]`).
 - The desktop window title follows the HTML document title, so it changes with the selected language.
 - Numbers and dates are formatted according to the selected language.
 - Version bumped: Android `versionName 2.1` / `versionCode 12`, Debian `2.1.0`.
