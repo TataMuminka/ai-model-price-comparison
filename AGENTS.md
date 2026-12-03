@@ -142,6 +142,7 @@ Zmiany w UI rób w `Android/template.html`, potem uruchom `python3 Android/build
 
 - **Klucz podpisujący nie jest w repozytorium.** `Android/android/debug.keystore` jest w `.gitignore`. Zachowaj własną kopię — bez tego samego klucza nowa wersja APK nie zainstaluje się jako aktualizacja. `build_apk.sh` tworzy nowy klucz, jeśli pliku brakuje. Do F-Droida buduj z `SIGN_APK=0` (F-Droid podpisuje własnym kluczem).
 - **Nie commituj kluczy API.** Klucz Unlid jest opcjonalny i wpisywany w Ustawieniach. Na Debianie trafia do keyringu albo `~/.config/porownywarka-cen-ai/unlid_key` (0600).
+- **Dokumenty robocze trzymaj poza repozytorium.** Mapy drogowe, notatki planistyczne, listy zadań i szkice trzymaj w katalogu nadrzędnym (np. `../porownywarka-cen-ai-roadmap.md`), nie w projekcie. Repozytorium jest publiczne, a wszystko, co trafi do historii, w niej zostaje — usunięcie pliku nie usuwa go z historii gita i wymaga przepisania historii oraz wymuszonego pushu.
 - **Nie hardcoduj ścieżek do SDK ani JDK.** `build_apk.sh` wykrywa SDK przez `ANDROID_HOME`/`ANDROID_SDK_ROOT` i typowe lokalizacje, a JDK przez `JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, `jbr` i `/usr/lib/jvm` — oba przez funkcje z `Android/android/sdk_env.sh` (`find_android_sdk`, `find_jdk`, `use_jdk`).
 - **Nie zakładaj sieci.** `--offline` ma działać z istniejącym `index.html`.
 - **Nie edytuj wygenerowanych plików**, jeśli zmiana należy do szablonu lub źródeł.
