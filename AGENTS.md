@@ -199,8 +199,10 @@ i błąd blokujący budowę — wtedy commit od razu, z uzasadnieniem w treści.
 
 ## Audyt kodu
 
-Audyt uruchamia się **subagentami**. Każdy startuje z pustym kontekstem — nie
-widzi rozmowy ani wcześniejszych ustaleń, więc prompt musi być samowystarczalny.
+Zasady ogólne audytu (pusty kontekst, dowód `plik:linia` + polecenie + wynik,
+osiągalność zamiast wykonalności, adwersarz, zakaz modyfikacji i czytania
+sekretów): globalny `AGENTS.md`, sekcja „Audyt kodu”. Poniżej tylko to, co
+specyficzne dla tego projektu.
 
 ### Ile agentów
 
@@ -228,16 +230,12 @@ tego projektu.
 
 ### Co musi być w promptcie
 
-1. Rola i brak interesu: „jesteś zewnętrznym recenzentem, nie współtworzyłeś tego kodu”.
-2. Zakaz modyfikacji + dowód: `git status --porcelain` musi być pusty.
-3. Zakaz czytania sekretów; wolno sprawdzić istnienie i uprawnienia (`ls -l`).
-4. Praca robocza poza repozytorium, ze sprzątaniem po sobie.
-5. Wzorzec dowodu: `plik:linia` + polecenie + wynik. Opinia bez polecenia jest odrzucana.
-6. Próg „potwierdzone”: błąd jest potwierdzony tylko wtedy, gdy jest **osiągalny
-   z niezaufanego wejścia**. Wykonalność bez osiągalności to nie błąd krytyczny.
-7. Format raportu: podsumowanie, tabela ustaleń, co sprawdzono, czego nie
+Poza zasadami globalnymi prompt musi zawierać jeszcze:
+
+1. Rolę i brak interesu: „jesteś zewnętrznym recenzentem, nie współtworzyłeś tego kodu”.
+2. Format raportu: podsumowanie, tabela ustaleń, co sprawdzono, czego nie
    sprawdzono, top 5 priorytetów, ryzyko dystrybucyjne.
-8. Wskazanie commita, którego dotyczy audyt.
+3. Wskazanie commita, którego dotyczy audyt.
 
 ### Szkielet promptu
 
@@ -288,14 +286,6 @@ ustala go sam (`git rev-parse --short HEAD`) i wpisuje do promptów subagentów.
 > Nie szuka nowych błędów.
 > Na końcu przedstaw wspólną listę z oznaczeniem, co potwierdzone, a co obalone.
 > Napisz wszystko prostym językiem, bez żargonu — czytelnik się dopiero uczy.
-
-### Zasady ogólne
-
-- Raport bez dowodu jest odrzucany — także wtedy, gdy brzmi przekonująco.
-- Ustalenie „potwierdzone” wymaga wykazania **osiągalności**, nie tylko wykonalności.
-- Gdy audytor i adwersarz się różnią, rozstrzyga polecenie, nie przekonanie.
-- Wyniki audytu są dokumentem roboczym: nie trafiają do repozytorium, chyba że
-  jako konkretne zadania w dokumentacji.
 
 ## Duplikacja logiki providerów
 
