@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generated": "2026-12-03T08:49:32+00:00",
+ "generated": "2026-12-03T08:55:54+00:00",
  "providers": [
   "Venice",
   "OpenRouter",
@@ -8754,9 +8754,9 @@
    "provider": "OpenRouter",
    "name": "DeepSeek: DeepSeek Pro Latest",
    "id": "~deepseek/deepseek-pro-latest",
-   "input": 0.3,
-   "output": 4.4,
-   "cached": 0.3,
+   "input": 0.275,
+   "output": 4.300000000000001,
+   "cached": 0.27399999999999997,
    "context": 1048576,
    "url": "https://openrouter.ai/~deepseek/deepseek-pro-latest",
    "status": "live"
@@ -12230,9 +12230,9 @@
    "provider": "OpenRouter",
    "name": "Qwen: Qwen3.8 27B",
    "id": "qwen/qwen3.8-27b",
-   "input": 0.035,
-   "output": 1.5,
-   "cached": 0.0175,
+   "input": 0.06,
+   "output": 1.96,
+   "cached": 0.059,
    "context": 1024000,
    "url": "https://openrouter.ai/qwen/qwen3.8-27b",
    "status": "live"

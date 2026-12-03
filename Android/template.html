@@ -872,6 +872,7 @@
     applyTranslations();
     renderFilters();
     render();
+    renderGenerated();
     if (!settingsModal.hidden) updateKeyStatus();
     if (!historyModal.hidden && historyRow) openHistory(historyRow);
     if (!alertModal.hidden && alertRow) openAlert(alertRow);
@@ -1265,6 +1266,12 @@
     statsEl.textContent += ' · ' + (activeNames || t('noProviders'));
   }
 
+  function renderGenerated() {
+    generatedEl.textContent = generated
+      ? t('dataFrom', { date: new Date(generated).toLocaleString(locale()) })
+      : '';
+  }
+
   function setData(data) {
     data = data || {};
     rows = Array.isArray(data.rows) ? data.rows : [];
@@ -1273,9 +1280,7 @@
       : [...new Set(rows.map(r => r.provider))];
     generated = data.generated || null;
     active = new Set(providers);
-    generatedEl.textContent = generated
-      ? t('dataFrom', { date: new Date(generated).toLocaleString(locale()) })
-      : '';
+    renderGenerated();
     renderFilters();
     render();
   }
