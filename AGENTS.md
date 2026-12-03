@@ -197,6 +197,106 @@ zatrzymać się i poczekać do następnego okna. Lepiej mieć mniej commitów
 rozłożonych w czasie niż dużo w jednym dniu. Wyjątek: poprawka bezpieczeństwa
 i błąd blokujący budowę — wtedy commit od razu, z uzasadnieniem w treści.
 
+## Audyt kodu
+
+Audyt uruchamia się **subagentami**. Każdy startuje z pustym kontekstem — nie
+widzi rozmowy ani wcześniejszych ustaleń, więc prompt musi być samowystarczalny.
+
+### Ile agentów
+
+| Skala | Agenci | Kiedy |
+| --- | --- | --- |
+| Szybki przegląd | 1 | po drobnej zmianie, 20–30 min |
+| **Standard** | **4** (3 audytorów + adwersarz) | przed wydaniem lub zgłoszeniem do dystrybucji |
+| Głęboki | 5 (+ wydajność i dostępność) | gdy zmienia się UI albo rośnie liczba danych |
+
+Powyżej pięciu nic nie zyskujesz: każdy agent czyta repozytorium od zera, więc
+kolejni robią tę samą pracę i przynoszą sprzeczne ustalenia.
+
+### Role
+
+| Rola | Zakres |
+| --- | --- |
+| **Logika** | logika domenowa, zgodność powtórzonych implementacji, cache, historia, formaty dat |
+| **Bezpieczeństwo** | powierzchnia ataku, uprawnienia, przechowywanie sekretów, wstrzykiwanie danych |
+| **Gotowość dystrybucyjna** | pakowanie, metadane, build z czystego klona, wymagania sklepu |
+| **Adwersarz** | obala ustalenia trzech powyższych; nie szuka nowych błędów |
+
+Adwersarz jest najważniejszy. Bez niego raport zawiera twierdzenia, które
+wyglądają wiarygodnie, a są fałszywe — zdarzyło się to przy pierwszym audycie
+tego projektu.
+
+### Co musi być w promptcie
+
+1. Rola i brak interesu: „jesteś zewnętrznym recenzentem, nie współtworzyłeś tego kodu”.
+2. Zakaz modyfikacji + dowód: `git status --porcelain` musi być pusty.
+3. Zakaz czytania sekretów; wolno sprawdzić istnienie i uprawnienia (`ls -l`).
+4. Praca robocza poza repozytorium, ze sprzątaniem po sobie.
+5. Wzorzec dowodu: `plik:linia` + polecenie + wynik. Opinia bez polecenia jest odrzucana.
+6. Próg „potwierdzone”: błąd jest potwierdzony tylko wtedy, gdy jest **osiągalny
+   z niezaufanego wejścia**. Wykonalność bez osiągalności to nie błąd krytyczny.
+7. Format raportu: podsumowanie, tabela ustaleń, co sprawdzono, czego nie
+   sprawdzono, top 5 priorytetów, ryzyko dystrybucyjne.
+8. Wskazanie commita, którego dotyczy audyt.
+
+### Szkielet promptu
+
+```
+Przeprowadź audyt projektu <PROJEKT>.
+Zakres: <ROLA>. Commit: <HASH>. Jesteś zewnętrznym recenzentem.
+
+Zasady:
+- NIE modyfikuj plików w repozytorium. Na końcu pokaż `git status --porcelain`.
+- Nie czytaj sekretów (klucze, tokeny, konfiguracja użytkownika, keystore).
+  Wolno sprawdzić istnienie i uprawnienia (`ls -l`).
+- Praca robocza tylko poza repozytorium: <KATALOG_ROBOCZY>. Posprzątaj.
+
+Zakres: <CO DOKŁADNIE>
+Poza zakresem: <CZEGO NIE RUSZA>
+
+Wymagania:
+- Każde ustalenie: plik:linia + polecenie + wynik. Bez dowodu = odrzucone.
+- Błąd jest potwierdzony tylko gdy osiągalny z niezaufanego wejścia.
+- Napisz też, czego nie mogłeś zweryfikować i dlaczego.
+
+Format: podsumowanie (5–10 zdań), tabela ustaleń (waga, obszar, plik:linia,
+problem, dowód, rekomendacja), co zweryfikowałem (polecenie + kod wyjścia),
+czego nie mogłem, top 5 priorytetów, ryzyko dla dystrybucji.
+```
+
+### Prompt adwersarza
+
+```
+Oto raporty audytu projektu <PROJEKT> (commit <HASH>) — trzy niezależne zakresy.
+Dla każdego ustalenia zwróć werdykt: POTWIERDZONE / OBALONE / NIE DA SIĘ SPRAWDZIĆ.
+Każdy werdykt z poleceniem i wynikiem. Nie szukaj nowych błędów.
+Zasady jak wyżej: nie modyfikuj repozytorium, nie czytaj sekretów.
+```
+
+### Polecenie zlecające
+
+Do wklejenia w rozmowie z agentem. **Użytkownik nie musi znać hasha** — agent
+ustala go sam (`git rev-parse --short HEAD`) i wpisuje do promptów subagentów.
+
+> Zrób audyt standardowy tego projektu.
+> Ustal sam, którego commita dotyczy, i podaj go w promptach.
+> Uruchom czterech subagentów: trzech audytorów równolegle, potem adwersarza.
+> Każdy startuje z pustym kontekstem, więc daj mu kompletny, samowystarczalny prompt.
+> Zasady audytu: AGENTS.md, sekcja „Audyt kodu” — każdy subagent ma ją przeczytać.
+> Adwersarz dostaje trzy raporty i zwraca werdykt dla każdego ustalenia:
+> POTWIERDZONE / OBALONE / NIE DA SIĘ SPRAWDZIĆ — z poleceniem na każde.
+> Nie szuka nowych błędów.
+> Na końcu przedstaw wspólną listę z oznaczeniem, co potwierdzone, a co obalone.
+> Napisz wszystko prostym językiem, bez żargonu — czytelnik się dopiero uczy.
+
+### Zasady ogólne
+
+- Raport bez dowodu jest odrzucany — także wtedy, gdy brzmi przekonująco.
+- Ustalenie „potwierdzone” wymaga wykazania **osiągalności**, nie tylko wykonalności.
+- Gdy audytor i adwersarz się różnią, rozstrzyga polecenie, nie przekonanie.
+- Wyniki audytu są dokumentem roboczym: nie trafiają do repozytorium, chyba że
+  jako konkretne zadania w dokumentacji.
+
 ## Duplikacja logiki providerów
 
 Ta sama logika pobierania cen istnieje w kilku miejscach:
