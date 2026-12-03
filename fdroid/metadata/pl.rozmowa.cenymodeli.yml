@@ -1,13 +1,19 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Depends on the proprietary price APIs of Venice.ai, OpenRouter,
+      Unlid, DeepInfra and nanoGPT.
+    pl-PL: Korzysta z własnościowych API cenowych Venice.ai, OpenRouter, Unlid,
+      DeepInfra i nanoGPT.
 Categories:
   - Internet
 License: GPL-3.0-or-later
 AuthorName: tatamuminka
 SourceCode: https://github.com/TataMuminka/ai-model-price-comparison
 IssueTracker: https://github.com/TataMuminka/ai-model-price-comparison/issues
-Changelog: https://github.com/TataMuminka/ai-model-price-comparison/blob/HEAD/CHANGELOG.md
+Changelog:
+  https://github.com/TataMuminka/ai-model-price-comparison/blob/HEAD/CHANGELOG.md
 
 AutoName: AI Model Prices
-
 Summary: Compare AI model prices from five providers
 Description: |-
   Type a model name and see input, output and cache prices per 1M tokens
@@ -36,21 +42,15 @@ Builds:
     sudo:
       - apt-get update
       - apt-get install -y openjdk-17-jdk-headless zip
+    output: ../CenyModeliAI-v2.1.apk
     scandelete:
       - Android/CenyModeliAI.apk
       - Android/CenyModeliAI-v2.1.apk
       - Debian/PorownywarkaCenAI_2.1.0_all.deb
       - Debian/Instalatory/PorownywarkaCenAI_2.1.0_all.deb
-    build:
-      - export SIGN_APK=0 && ./build_apk.sh
-    output: ../CenyModeliAI-v2.1.apk
+    build: export SIGN_APK=0 && ./build_apk.sh
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 CurrentVersion: '2.1'
 CurrentVersionCode: 12
-
-AntiFeatures:
-  NonFreeNet:
-    en-US: Depends on the proprietary price APIs of Venice.ai, OpenRouter, Unlid, DeepInfra and nanoGPT.
-    pl-PL: Korzysta z własnościowych API cenowych Venice.ai, OpenRouter, Unlid, DeepInfra i nanoGPT.

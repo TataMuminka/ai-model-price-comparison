@@ -60,6 +60,10 @@ w repozytorium `fdroiddata`.
    fdroid rewritemeta pl.rozmowa.cenymodeli
    ```
 
+   Walidacja metadanych została wykonana lokalnie (fdroidserver 2.4.6):
+   `fdroid lint` przechodzi bez błędów i ostrzeżeń, a plik jest w formacie
+   kanonicznym po `rewritemeta`. Szczegóły w sekcji „Walidacja metadanych”.
+
 6. **Otwórz merge request** na GitLabie F-Droid z opisem aplikacji
    i informacją, że korzysta z publicznych API providerów.
 
@@ -91,6 +95,40 @@ Przy każdej nowej wersji:
    budów nie jest usuwana),
 7. zaktualizuj `CurrentVersion` i `CurrentVersionCode`,
 8. otwórz merge request w `fdroiddata`.
+
+## Walidacja metadanych
+
+`fdroid lint` potrzebuje konfiguracji z `fdroiddata` (listy kategorii i antycech
+oraz ich ikon). Najprościej sklonować całe repozytorium:
+
+```bash
+git clone --depth 1 https://gitlab.com/fdroid/fdroiddata.git
+cp fdroid/metadata/pl.rozmowa.cenymodeli.yml fdroiddata/metadata/
+cd fdroiddata
+fdroid lint pl.rozmowa.cenymodeli
+fdroid rewritemeta pl.rozmowa.cenymodeli
+```
+
+Wariant minimalny (bez klonowania całości):
+
+```bash
+mkdir -p /tmp/fdroid-lint/{metadata,config}
+cp fdroid/metadata/pl.rozmowa.cenymodeli.yml /tmp/fdroid-lint/metadata/
+BASE=https://gitlab.com/fdroid/fdroiddata/-/raw/master
+curl -sL -o /tmp/fdroid-lint/config.yml          "$BASE/config.yml"
+curl -sL -o /tmp/fdroid-lint/config/categories.yml    "$BASE/config/categories.yml"
+curl -sL -o /tmp/fdroid-lint/config/antiFeatures.yml  "$BASE/config/antiFeatures.yml"
+# dodatkowo wymagane są ikony PNG z katalogu config/ (category_*.png,
+# ic_antifeature_*.png) — lint kopiuje je do repo/icons
+cd /tmp/fdroid-lint && fdroid lint pl.rozmowa.cenymodeli
+```
+
+Bez plików konfiguracji lint zgłasza fałszywe błędy („'NonFreeNet' nie jest
+prawidłowy”, „Categories 'Internet' is not valid”) — to nie są problemy metadanych.
+
+`rewritemeta` zmienia kolejność pól i sposób zapisu `build` (lista → pojedyncze
+polecenie). Po jego uruchomieniu usuń końcowe spacje — yamllint w CI fdroiddata
+trakturuje je jako ostrzeżenie.
 
 ## Zrzuty ekranu
 
