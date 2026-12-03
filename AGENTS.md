@@ -150,6 +150,53 @@ Zmiany w UI rób w `Android/template.html`, potem uruchom `python3 Android/build
 - **Zachowaj styl:** Python 3.8+, tylko biblioteka standardowa; bash `set -euo pipefail`; komunikaty UI przez tłumaczenia (patrz „Tłumaczenia”), identyfikatory w kodzie po angielsku. Dokumentacja: `README.md` po angielsku, `README.pl.md` i `AGENTS.md`/`MIGRACJA.md` po polsku.
 - **Commity:** Conventional Commits, po angielsku, atomowo. Tożsamość gita ustawiona lokalnie w repo (`tatamuminka <tatamuminka@users.noreply.github.com>`).
 
+## Rytm pracy
+
+Projekt prowadzi **jedna osoba** i ma wyglądać na taki, a nie na masowo
+generowany. Rytm jest częścią wiarygodności, nie formalnością.
+
+### Zasada trzech miesięcy
+
+F-Droid wymaga co najmniej 3 miesięcy aktywnego rozwoju **przed** przyjęciem
+aplikacji (Quality point 6). Zegar liczy się od pierwszego publicznego commita
+— **2026-12-03** — więc ponowne zgłoszenie MR wypada około **2027-03-03**.
+Nie usuwać ani nie tworzyć repozytorium od nowa: zegar by się zresetował.
+
+### Odstępy
+
+| Odstęp od ostatniego commita | Działanie |
+| --- | --- |
+| < 7 dni | Za wcześnie — odłożyć commit do następnego okna, chyba że to poprawka bezpieczeństwa lub błędu blokującego |
+| 7–21 dni | W normie — pracować i commitować |
+| > 21 dni | Za długo — projekt wygląda na porzucony, zrobić jeden mały commit |
+
+Cel: **commit co 1–2 tygodnie**. Jedna funkcja na cykl wydania, nie trzy naraz.
+
+### Mechanizm
+
+Katalogi robocze leżą **poza repozytorium**:
+
+```
+~/Projekty/
+├── porownywarka-cen-ai-work/       brudnopis: notatki, katalogi W<tydzien>/
+├── porownywarka-cen-ai-roadmap.md  mapa drogowa
+└── porównywarka cen AI/            repozytorium — tylko gotowe pliki
+```
+
+Przed rozpoczęciem pracy uruchom `~/Projekty/porownywarka-cen-ai-work/rytm.sh`.
+Skrypt pokazuje datę ostatniego commita, liczbę dni i numer tygodnia ISO oraz
+mówi, czy to dobre okno na commit.
+
+Pracę nad danym tygodniem trzymaj w `porownywarka-cen-ai-work/W<ISO>/`
+(np. `W50`). Do projektu kopiuj **tylko gotowe pliki**, po weryfikacji.
+
+### Gdy ktoś się spieszy
+
+Jeśli pojawia się pokusa, żeby zrobić kilka commitów tego samego dnia —
+zatrzymać się i poczekać do następnego okna. Lepiej mieć mniej commitów
+rozłożonych w czasie niż dużo w jednym dniu. Wyjątek: poprawka bezpieczeństwa
+i błąd blokujący budowę — wtedy commit od razu, z uzasadnieniem w treści.
+
 ## Duplikacja logiki providerów
 
 Ta sama logika pobierania cen istnieje w kilku miejscach:
