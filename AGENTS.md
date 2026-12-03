@@ -201,7 +201,7 @@ i błąd blokujący budowę — wtedy commit od razu, z uzasadnieniem w treści.
 
 Zasady ogólne audytu (pusty kontekst, dowód `plik:linia` + polecenie + wynik,
 osiągalność zamiast wykonalności, adwersarz, zakaz modyfikacji i czytania
-sekretów): globalny `AGENTS.md`, sekcja „Audyt kodu”. Poniżej tylko to, co
+sekretów): globalny `AGENTS.md`, sekcja „Code audit”. Poniżej tylko to, co
 specyficzne dla tego projektu.
 
 ### Ile agentów
