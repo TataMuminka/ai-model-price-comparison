@@ -13,13 +13,17 @@ if [ "${1:-}" = "--build" ]; then
 fi
 
 echo "== Pliki krytyczne =="
-for f in Android/android/debug.keystore Debian/packaging/control; do
-  if [ ! -f "$f" ]; then
-    echo "  BRAK: $f" >&2
-    exit 1
-  fi
-  echo "  ok: $f"
-done
+if [ ! -f Debian/packaging/control ]; then
+  echo "  BRAK: Debian/packaging/control" >&2
+  exit 1
+fi
+echo "  ok: Debian/packaging/control"
+if [ -f Android/android/debug.keystore ]; then
+  echo "  ok: Android/android/debug.keystore"
+else
+  echo "  UWAGA: brak Android/android/debug.keystore — build_apk.sh utworzy nowy klucz," >&2
+  echo "         a nowy APK nie zainstaluje sie jako aktualizacja starszej wersji." >&2
+fi
 if [ -f Android/index.html ]; then
   echo "  ok: Android/index.html"
 else
