@@ -130,6 +130,24 @@ prawidłowy”, „Categories 'Internet' is not valid”) — to nie są problem
 polecenie). Po jego uruchomieniu usuń końcowe spacje — yamllint w CI fdroiddata
 trakturuje je jako ostrzeżenie.
 
+## Binaria w repozytorium
+
+Skaner F-Droid (`scan_source`) traktuje pliki różnie:
+
+| Typ | Zachowanie |
+| --- | --- |
+| `.apk` | usuwany automatycznie przed budową, nie jest błędem |
+| `.jar`, `.zip`, `.aar`, `.dex`, `.class`, `.so`, `.a` | problem — wymaga `scandelete` lub `scanignore` |
+| `.deb`, `.png`, `.html`, `.json`, `.py` | nie są skanowane |
+
+W tym projekcie w repozytorium leżą gotowe APK i DEB. APK są usuwane przez
+skaner, a DEB nie jest skanowany — dlatego metadane **nie zawierają**
+`scandelete`. Wpis w `scandelete` dla pliku, którego skaner nie zgłosił,
+kończy się błędem `Unused scandelete path` i przerywa budowę.
+
+Sprawdzone lokalnie na kopii repozytorium: z wpisami `scandelete` skaner
+zgłaszał 4 błędy, bez nich — 0 problemów i automatyczne usunięcie obu APK.
+
 ## Zrzuty ekranu
 
 F-Droid wymaga co najmniej dwóch zrzutów ekranu telefonu. Katalogi:

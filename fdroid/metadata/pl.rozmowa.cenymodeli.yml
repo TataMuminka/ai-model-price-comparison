@@ -43,11 +43,6 @@ Builds:
       - apt-get update
       - apt-get install -y openjdk-17-jdk-headless zip
     output: ../CenyModeliAI-v2.1.apk
-    scandelete:
-      - Android/CenyModeliAI.apk
-      - Android/CenyModeliAI-v2.1.apk
-      - Debian/PorownywarkaCenAI_2.1.0_all.deb
-      - Debian/Instalatory/PorownywarkaCenAI_2.1.0_all.deb
     build: export SIGN_APK=0 && ./build_apk.sh
 
 AutoUpdateMode: Version
