@@ -1,5 +1,7 @@
 # Porównywarka cen AI
 
+[![CI](https://github.com/TataMuminka/ai-model-price-comparison/actions/workflows/ci.yml/badge.svg)](https://github.com/TataMuminka/ai-model-price-comparison/actions/workflows/ci.yml)
+
 [English](README.md) · **Polski**
 
 Porównuj ceny modeli AI u **Venice.ai**, **OpenRouter**, **Unlid**, **DeepInfra** i **nanoGPT** — na Androidzie i na pulpicie Linuksa.
@@ -16,7 +18,7 @@ Wpisujesz nazwę modelu, a aplikacja pokazuje ceny input, output i cache za 1 ml
 - **Odporna aktualizacja** — każdy provider jest pobierany osobno, z trzema próbami i backoffem. Provider, który zawiedzie, zachowuje ostatnie dobre dane i jest zgłaszany na pasku statusu.
 - **Historia cen** — do 60 punktów na model, zapisywanych przy zmianie ceny lub raz w tygodniu.
 - **Alerty cenowe** — powiadomienie, gdy cena spadnie poniżej progu; trafienia pokazują się jako banner po kolejnej aktualizacji.
-- **Angielski i polski** — domyślnie angielski, polski do wyboru w Ustawieniach (Auto idzie za językiem systemu).
+- **Angielski i polski** — aplikacja idzie za językiem systemu; w Ustawieniach można wybrać dowolny (Auto / Polski / English).
 - **Motyw jasny i ciemny** — Auto, Jasny, Ciemny.
 - **Bez telemetrii, bez trackerów, bez usług Google.**
 

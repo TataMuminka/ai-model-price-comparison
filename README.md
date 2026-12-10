@@ -1,5 +1,7 @@
 # AI Model Prices
 
+[![CI](https://github.com/TataMuminka/ai-model-price-comparison/actions/workflows/ci.yml/badge.svg)](https://github.com/TataMuminka/ai-model-price-comparison/actions/workflows/ci.yml)
+
 **English** · [Polski](README.pl.md)
 
 Compare AI model prices across **Venice.ai**, **OpenRouter**, **Unlid**, **DeepInfra** and **nanoGPT** — on Android and on the Linux desktop.
@@ -16,7 +18,7 @@ Type a model name and the app shows input, output and cache prices per 1M tokens
 - **Resilient fetching** — each provider is fetched separately with three attempts and backoff. A failed provider keeps its last good data and is reported in the status bar.
 - **Price history** — up to 60 points per model, recorded when a price changes or once a week.
 - **Price alerts** — notify when a price drops below a threshold; hits are shown as a banner after the next update.
-- **English and Polish** — English by default, Polish selectable in Settings (Auto follows the system language).
+- **English and Polish** — the app follows the system language; either one can be selected in Settings (Auto / Polski / English).
 - **Light and dark theme** — Auto, Light or Dark.
 - **No telemetry, no trackers, no Google services.**
 
