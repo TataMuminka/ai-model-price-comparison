@@ -62,8 +62,6 @@ find . -maxdepth 1 -type f -name 'PorownywarkaCenAI_*_all.deb' \
 
 mkdir -p Instalatory
 cp "$DEB" "Instalatory/$DEB"
-find Instalatory -maxdepth 1 -type f -name 'PorownywarkaCenAI_*_all.deb' \
-  ! -name "$DEB" -delete
 
 echo
 echo "Gotowe: $(pwd)/$DEB"
