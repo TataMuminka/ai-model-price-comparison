@@ -309,10 +309,14 @@ public class MainActivity extends Activity {
         if (value == null || value.isEmpty()) {
             return 0;
         }
+        // Python zapisuje czas jako ISO z "+00:00", Java jako "Z" — oba w UTC.
+        String normalized = value.endsWith("+00:00")
+                ? value.substring(0, value.length() - 6) + "Z"
+                : value;
         try {
             SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
             format.setTimeZone(TimeZone.getTimeZone("UTC"));
-            Date date = format.parse(value);
+            Date date = format.parse(normalized);
             return date == null ? 0 : date.getTime();
         } catch (Exception ignored) {
             return 0;

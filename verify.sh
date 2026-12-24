@@ -19,10 +19,10 @@ if [ ! -f Debian/packaging/control ]; then
 fi
 echo "  ok: Debian/packaging/control"
 if [ -f Android/android/debug.keystore ]; then
-  echo "  ok: Android/android/debug.keystore"
+  echo "  ok: Android/android/debug.keystore (tylko testy; wydanie — klucz z release.env)"
 else
-  echo "  UWAGA: brak Android/android/debug.keystore — build_apk.sh utworzy nowy klucz," >&2
-  echo "         a nowy APK nie zainstaluje sie jako aktualizacja starszej wersji." >&2
+  echo "  UWAGA: brak Android/android/debug.keystore — bez zmiennych KEYSTORE/STORE_PASS/KEY_ALIAS/KEY_PASS" >&2
+  echo "         build_apk.sh odmowi podpisywania; SIGN_APK=0 buduje APK bez podpisu." >&2
 fi
 if [ -f Android/index.html ]; then
   echo "  ok: Android/index.html"

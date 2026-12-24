@@ -28,8 +28,9 @@ of the newest build.
 
 ## Signing
 
-By default `android/build_apk.sh` signs with `android/debug.keystore` and creates
-a local keystore when the file is missing. Override with environment variables:
+`android/build_apk.sh` requires signing credentials through environment variables
+(`KEYSTORE`, `STORE_PASS`, `KEY_ALIAS`, `KEY_PASS`) — there is no silent fallback
+to a debug key and no keystore is generated automatically:
 
 ```bash
 KEYSTORE=/path/to/key.keystore STORE_PASS=... KEY_ALIAS=... KEY_PASS=... ./build_apk.sh

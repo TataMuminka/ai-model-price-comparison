@@ -73,7 +73,7 @@ The Android SDK is detected from `ANDROID_HOME`, `ANDROID_SDK_ROOT` and common l
 
 ### Signing
 
-`Android/android/build_apk.sh` signs with `Android/android/debug.keystore` by default and creates one if missing. Override with environment variables:
+`Android/android/build_apk.sh` requires signing credentials through environment variables — there is no silent fallback to a debug key, and the script refuses to build a signed APK without them:
 
 ```bash
 KEYSTORE=/path/to/release.keystore \
@@ -82,6 +82,8 @@ STORE_PASS=... KEY_ALIAS=... KEY_PASS=... \
 
 SIGN_APK=0 ./build_apk.sh   # unsigned APK (e.g. for F-Droid)
 ```
+
+The release key is not in the repository. Losing it means future builds cannot update an installed app — keep a backup.
 
 ## How updates work
 

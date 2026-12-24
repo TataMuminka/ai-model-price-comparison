@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Android: the weekly background update never ran (`JobScheduler` threw `SecurityException` because `ACCESS_NETWORK_STATE` was missing from the manifest).
+- Android: the cache timestamp written by the desktop app (`+00:00`) failed to parse, so the app refreshed on every start.
+- When every provider failed, the merged payload took the current time as `generated`; the cached data looked fresh and the app did not retry for 7 days. Fixed in `Debian/app/updater.py`, `Android/build.py` and `PriceRepository.java`.
+
+### Changed
+
+- `build_apk.sh` no longer falls back to a debug keystore: signing credentials must be passed via `KEYSTORE`, `STORE_PASS`, `KEY_ALIAS`, `KEY_PASS`; `SIGN_APK=0` builds an unsigned APK.
+- CI builds an unsigned APK only — signed builds require the release keystore, which is not in the repository.
+- Repository APK replaced with a build signed by the release key.
+
 ## [2.1] - 2026-12-03
 
 ### Added

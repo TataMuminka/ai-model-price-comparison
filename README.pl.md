@@ -73,7 +73,7 @@ Android SDK jest wykrywany z `ANDROID_HOME`, `ANDROID_SDK_ROOT` i typowych miejs
 
 ### Podpisywanie
 
-`Android/android/build_apk.sh` podpisuje domyślnie kluczem `Android/android/debug.keystore` i tworzy go, jeśli brakuje. Parametry można nadpisać zmiennymi środowiskowymi:
+`Android/android/build_apk.sh` wymaga danych podpisywania w zmiennych środowiskowych — nie ma cichego powrotu do klucza debug, a bez tych zmiennych skrypt odmawia zbudowania podpisanego APK:
 
 ```bash
 KEYSTORE=/sciezka/release.keystore \
@@ -82,6 +82,8 @@ STORE_PASS=... KEY_ALIAS=... KEY_PASS=... \
 
 SIGN_APK=0 ./build_apk.sh   # APK bez podpisu (np. dla F-Droida)
 ```
+
+Klucz wydawniczy nie jest w repozytorium. Jego utrata oznacza, że przyszłe budowy nie zaktualizują zainstalowanej aplikacji — trzymaj kopię.
 
 ## Jak działa aktualizacja
 

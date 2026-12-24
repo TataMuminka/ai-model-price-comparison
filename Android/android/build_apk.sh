@@ -83,29 +83,27 @@ cd build
 zip -q -j app-unsigned.apk dex/classes.dex
 "$ZIPALIGN" -f 4 app-unsigned.apk app-aligned.apk
 
-# Podpisywanie: parametry mozna nadpisac zmiennymi srodowiskowymi.
-# SIGN_APK=0 buduje APK bez podpisu (np. dla F-Droida, ktory podpisuje sam).
-KEYSTORE="${KEYSTORE:-../debug.keystore}"
-STORE_PASS="${STORE_PASS:-android}"
-KEY_ALIAS="${KEY_ALIAS:-androiddebugkey}"
-KEY_PASS="${KEY_PASS:-android}"
+# Podpisywanie: wymaga zmiennych srodowiskowych. Cichego fallbacku na klucz
+# debug nie ma — zaden APK nie moze zostac podpisany przypadkiem.
+#   KEYSTORE, STORE_PASS, KEY_ALIAS, KEY_PASS — klucz wydawniczy
+#   SIGN_APK=0 — build bez podpisu (F-Droid podpisuje sam)
 SIGN_APK="${SIGN_APK:-1}"
 
 if [ "$SIGN_APK" = "0" ]; then
   echo "6/6 pomijam podpisywanie (SIGN_APK=0)"
   cp app-aligned.apk ../CenyModeliAI.apk
 else
+  for var in KEYSTORE STORE_PASS KEY_ALIAS KEY_PASS; do
+    if [ -z "${!var:-}" ]; then
+      echo "Brak zmiennej $var — nie podpisuje APK." >&2
+      echo "Ustaw KEYSTORE, STORE_PASS, KEY_ALIAS, KEY_PASS (np. source ~/.config/ai-model-prices/release.env)" >&2
+      echo "albo zbuduj bez podpisu: SIGN_APK=0 ./build_apk.sh" >&2
+      exit 1
+    fi
+  done
   if [ ! -f "$KEYSTORE" ]; then
-    echo "Tworze $KEYSTORE"
-    keytool -genkeypair -v \
-      -keystore "$KEYSTORE" \
-      -storepass "$STORE_PASS" \
-      -alias "$KEY_ALIAS" \
-      -keypass "$KEY_PASS" \
-      -keyalg RSA \
-      -keysize 2048 \
-      -validity 10000 \
-      -dname "CN=Android Debug,O=Android,C=US" >/dev/null
+    echo "Nie znaleziono keystore: $KEYSTORE" >&2
+    exit 1
   fi
 
   echo "6/6 apksigner"

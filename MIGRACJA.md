@@ -18,7 +18,7 @@ Można też skopiować cały katalog ręcznie, np. `cp -a` albo przez `rsync`. W
 - `Android/android/build/`, `Android/android/assets/`, `Debian/build/`,
 - `Debian/app/index.html` (generowany przez `Debian/run.sh`).
 
-**Ważne:** zachowaj `Android/android/debug.keystore`. To klucz, którym podpisywane są APK. Bez niego nowa wersja nie zainstaluje się jako aktualizacja na telefonie — trzeba będzie odinstalować starą aplikację (i stracić jej dane). Klucz **nie jest** commitowany (jest w `.gitignore`), więc klon repozytorium z GitHuba go nie zawiera — zachowaj własną kopię. `build_apk.sh` odtworzy nowy klucz, jeśli pliku brakuje.
+**Ważne:** klucz podpisujący nie jest w repozytorium. Klucz wydawniczy leży w `~/Bezpieczne/klucze/ai-model-prices-release.jks`, a hasła w `~/.config/ai-model-prices/release.env` (`0600`). Zachowaj kopie obu — bez tego samego klucza nowa wersja nie zainstaluje się jako aktualizacja. `build_apk.sh` odmawia podpisywania bez zmiennych `KEYSTORE`/`STORE_PASS`/`KEY_ALIAS`/`KEY_PASS`; `SIGN_APK=0` buduje APK bez podpisu. `Android/android/debug.keystore` służy już tylko do testów.
 
 ## 2. Wymagania
 
@@ -93,7 +93,7 @@ Android: skopiuj `Android/CenyModeliAI-v2.1.apk` na telefon i otwórz plik.
 | `javac: command not found` | Zainstaluj JDK 17/21. Wykrywanie obejmuje `JAVA_HOME`, `~/opt/jdk-*`, `~/.jdks`, `jbr`, `/usr/lib/jvm`; jeśli JDK leży gdzie indziej, ustaw `JAVA_HOME`. |
 | `Brak ../Android/index.html` | Uruchom `./build_all.sh --offline` albo `python3 Android/build.py`. |
 | `dpkg-deb: command not found` | Zainstaluj `dpkg-dev`. |
-| APK nie aktualizuje się na telefonie | Użyj tego samego `debug.keystore`. Przy jego utracie odinstaluj starą wersję i zainstaluj nową. Wersja z F-Droid jest podpisana innym kluczem — również wymaga odinstalowania. |
+| APK nie aktualizuje się na telefonie | Użyj tego samego klucza wydawniczego (`~/.config/ai-model-prices/release.env`). Przy jego utracie odinstaluj starą wersję i zainstaluj nową. Wersja z F-Droid jest podpisana innym kluczem — również wymaga odinstalowania. |
 | Brak WebKitGTK | `gir1.2-webkit2-4.1` (Debian 12/13) lub `gir1.2-webkit2-4.0` (Debian 12). |
 | Brak `python3-gi` | `sudo apt install python3-gi gir1.2-gtk-3.0`. |
 

@@ -46,21 +46,21 @@ jobs:
       - name: Verify syntax and environment
         run: ./verify.sh
 
-      # Runs first: it overwrites the APK with an unsigned build.
-      - name: Check unsigned build (F-Droid path)
-        run: |
-          cd Android/android
-          SIGN_APK=0 ./build_apk.sh
+      # Signed builds need the release keystore, which is not available in CI.
+      # CI proves the build works; signing happens locally before a release.
+      - name: Build offline (unsigned)
+        run: SIGN_APK=0 ./build_all.sh --offline
 
-      - name: Build offline (signed)
-        run: ./build_all.sh --offline
-
-      - name: Check APK signature and metadata
+      - name: Check APK metadata
         run: |
           APK="$(ls -1 Android/CenyModeliAI-v*.apk | tail -1)"
           BUILD_TOOLS="$(ls -1d "$ANDROID_HOME/build-tools/"* | sort -V | tail -1)"
           "$BUILD_TOOLS/aapt2" dump badging "$APK" | head -3
-          "$BUILD_TOOLS/apksigner" verify --print-certs "$APK"
+          if "$BUILD_TOOLS/apksigner" verify "$APK" >/dev/null 2>&1; then
+            echo "::error::APK is signed, expected an unsigned CI build"
+            exit 1
+          fi
+          echo "APK is unsigned as expected"
 
       - uses: actions/upload-artifact@v7
         with:

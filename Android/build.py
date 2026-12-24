@@ -239,6 +239,8 @@ def main() -> int:
         print(f"{name:12s} {len(rows):4d} modeli")
 
     # Nie trac ostatnich dobrych danych, jesli provider chwilowo zawiodl.
+    fresh_rows = len(all_rows)
+    previous_generated = None
     if errors and DATA_JSON.exists():
         try:
             previous = json.loads(DATA_JSON.read_text(encoding="utf-8"))
@@ -248,8 +250,15 @@ def main() -> int:
                 row for row in previous_rows
                 if isinstance(row, dict) and row.get("provider") in failed
             )
+            previous_generated = previous.get("generated")
         except (OSError, ValueError):
             pass
+
+    generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if errors and fresh_rows == 0 and isinstance(previous_generated, str) and previous_generated:
+        # Wszystkie zrodla zawiodly — zostaw stary znacznik czasu, zeby nie
+        # udawac, ze dane sa swieze.
+        generated = previous_generated
 
     all_rows.sort(key=lambda row: (row["provider"].lower(), (row["name"] or "").lower()))
     counts = {
@@ -258,7 +267,7 @@ def main() -> int:
     }
     payload = {
         "schemaVersion": 1,
-        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated": generated,
         "providers": [name for name, _ in sources],
         "counts": counts,
         "rows": all_rows,

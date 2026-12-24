@@ -305,6 +305,10 @@ def merge_with_cache(fresh: dict, old: dict | None) -> dict:
         return fresh
 
     failed = set(errors)
+    # Wszystkie zrodla zawiodly: dane pochodza w calosci ze starego cache, wiec
+    # znacznik czasu zostaje bez zmian i is_stale() wymusi ponowienie.
+    if not fresh_rows and isinstance(old.get("generated"), str) and old["generated"]:
+        fresh["generated"] = old["generated"]
     merged = list(fresh_rows)
     merged.extend(
         row for row in old_rows

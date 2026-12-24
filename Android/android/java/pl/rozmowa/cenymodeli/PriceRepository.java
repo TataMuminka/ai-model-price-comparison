@@ -70,6 +70,14 @@ final class PriceRepository {
             failed.add(keys.next());
         }
 
+        // Wszystkie zrodla zawiodly: dane pochodza w calosci ze starego cache,
+        // wiec znacznik czasu zostaje stary i maybeAutoRefresh() ponowi probe.
+        if (freshRows.length() == 0) {
+            String oldGenerated = old.optString("generated", "");
+            if (!oldGenerated.isEmpty()) {
+                fresh.put("generated", oldGenerated);
+            }
+        }
         JSONArray merged = new JSONArray();
         for (int i = 0; i < freshRows.length(); i++) {
             JSONObject row = freshRows.optJSONObject(i);
